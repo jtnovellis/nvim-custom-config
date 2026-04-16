@@ -10,7 +10,7 @@ vim.g.lazyvim_eslint_auto_format = true
 vim.g.lazyvim_python_lsp = "basedpyright"
 vim.g.lazyvim_python_ruff = "ruff"
 
--- Better UI
+-- CRT terminal: opaque windows, no transparency
 vim.opt.pumblend = 0
 vim.opt.winblend = 0
 vim.opt.cursorline = true

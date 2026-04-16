@@ -29,7 +29,9 @@
 21. [Flash — Jump Anywhere](#21-flash--jump-anywhere)
 22. [Terminal](#22-terminal)
 23. [Misc & UI](#23-misc--ui)
-24. [Vim Power Combos](#24-vim-power-combos)
+24. [Code Folding (nvim-ufo)](#24-code-folding-nvim-ufo)
+25. [Obsidian Notes](#25-obsidian-notes)
+26. [Vim Power Combos](#26-vim-power-combos)
 
 ---
 
@@ -480,7 +482,7 @@ Add, delete, or replace surrounding pairs (quotes, brackets, tags).
 
 | Key | Action |
 |-----|--------|
-| `K` | Hover documentation |
+| `K` | Peek fold preview (or LSP hover if no fold) |
 | `gd` | Go to definition |
 | `gD` | Go to declaration |
 | `gr` | References |
@@ -904,7 +906,70 @@ The venv selector auto-detects `.venv`, `venv`, conda, poetry, and pyenv environ
 
 ---
 
-## 24. Vim Power Combos
+## 24. Code Folding (nvim-ufo)
+
+| Key | Action |
+|-----|--------|
+| `zR` | Open all folds |
+| `zM` | Close all folds |
+| `zr` | Open folds except kinds |
+| `zm` | Close folds with level |
+| `za` | Toggle fold under cursor |
+| `zo` | Open fold under cursor |
+| `zc` | Close fold under cursor |
+| `K` | Peek fold preview (or LSP hover if no fold) |
+
+**Fold providers:** LSP-based folding for TypeScript, JavaScript, Python, Lua, Dart, JSON, YAML, HTML, CSS. Treesitter fallback for other filetypes.
+
+---
+
+## 25. Obsidian Notes
+
+All Obsidian keymaps are under `<leader>o`. Active in markdown files within the vault.
+
+| Key | Action |
+|-----|--------|
+| `<leader>on` | New note |
+| `<leader>od` | Today's daily note |
+| `<leader>os` | Search notes |
+| `<leader>of` | Follow link under cursor |
+| `<leader>ob` | Backlinks for current note |
+| `<leader>ot` | Search by tags |
+| `<leader>ol` | List links in current note |
+| `<leader>oq` | Quick switch between notes |
+| `<leader>op` | Paste image |
+| `<leader>or` | Rename note |
+
+### Obsidian Commands (`:` command mode)
+
+| Command | Action |
+|---------|--------|
+| `:ObsidianNew` | Create a new note |
+| `:ObsidianToday` | Open/create today's daily note |
+| `:ObsidianYesterday` | Open yesterday's daily note |
+| `:ObsidianSearch` | Search notes by content |
+| `:ObsidianQuickSwitch` | Quick switch between notes |
+| `:ObsidianFollowLink` | Follow wiki link under cursor |
+| `:ObsidianBacklinks` | Show backlinks to current note |
+| `:ObsidianTags` | Search by tags |
+| `:ObsidianLinks` | List all links in current note |
+| `:ObsidianPasteImg` | Paste image from clipboard |
+| `:ObsidianRename` | Rename note and update references |
+
+### Obsidian Workflow Tips
+
+1. `<leader>on` to create a new note
+2. Use `[[wiki links]]` to link between notes
+3. `<leader>of` to follow a link, `<C-o>` to jump back
+4. `<leader>od` for daily note journaling
+5. `<leader>os` to search across all vault notes
+6. `<leader>ob` to see what links to the current note
+
+**Vault location:** `~/Developer/wizeline/wizeline-vault`
+
+---
+
+## 26. Vim Power Combos
 
 Patterns that make you fast once they become muscle memory.
 
