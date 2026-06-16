@@ -346,7 +346,7 @@ Keymaps LazyVim provides out of the box (no custom config needed).
 | `gcc`     | Toggle comment current line                  |
 | `gc{motion}` | Toggle comment over motion (e.g. `gcap`)  |
 | `<leader>fn` | New file                                  |
-| `<leader>K` | Keywordprg (man/help for word)             |
+| `<leader>K` | Peek fold or LSP hover (same as `K`)       |
 | `i` `,` `.` `;` (insert) | Add an undo break-point (finer undo) |
 | `<leader>l` | Lazy plugin manager                        |
 | `<leader>L` | LazyVim changelog                          |
