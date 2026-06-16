@@ -1,83 +1,103 @@
+-- ╔══════════════════════════════════════════════════════════════════╗
+-- ║  UI layer — all surfaces themed to the Kanagawa Dragon palette on  ║
+-- ║  a true-black background. Sober, low-saturation, high readability. ║
+-- ╚══════════════════════════════════════════════════════════════════╝
+--
+-- Dragon palette (for reference):
+--   black0 #0d0c0c  black2 #1D1C19  black4 #282727  black6 #625e5a
+--   white  #c5c9c5  gray   #a6a69c  ash    #737c73  blue2  #8ba4b0
+--   green  #87a987  yellow #c4b28a  orange #b6927b  red    #c4746e
+--   aqua   #8ea4a2  violet #8992a7  teal   #949fb5  pink   #a292a3
+
+local C = {
+  bg = "#000000",
+  bg_alt = "#050505",
+  raised = "#101010",
+  black2 = "#1D1C19",
+  black4 = "#282727",
+  black5 = "#393836",
+  black6 = "#625e5a",
+  white = "#c5c9c5",
+  gray = "#a6a69c",
+  ash = "#737c73",
+  blue = "#8ba4b0",
+  green = "#87a987",
+  yellow = "#c4b28a",
+  orange = "#b6927b",
+  red = "#c4746e",
+  aqua = "#8ea4a2",
+  violet = "#8992a7",
+  teal = "#949fb5",
+  pink = "#a292a3",
+}
+
 return {
-  -- File icons with One Dark Pro colors
+  -- File icons, recolored to the muted dragon palette
   {
     "nvim-tree/nvim-web-devicons",
     opts = {
       color_icons = true,
       default = true,
       override_by_extension = {
-        ["ts"]   = { icon = "", color = "#4aa5f0", name = "TypeScript" },
-        ["tsx"]  = { icon = "", color = "#4aa5f0", name = "TypeScriptReact" },
-        ["js"]   = { icon = "", color = "#e5c07b", name = "JavaScript" },
-        ["jsx"]  = { icon = "", color = "#e5c07b", name = "JavaScriptReact" },
-        ["json"] = { icon = "", color = "#d19a66", name = "Json" },
-        ["md"]   = { icon = "", color = "#4aa5f0", name = "Markdown" },
-        ["yml"]  = { icon = "", color = "#ef596f", name = "Yaml" },
-        ["yaml"] = { icon = "", color = "#ef596f", name = "Yaml" },
-        ["prisma"] = { icon = "", color = "#d55fde", name = "Prisma" },
-        ["env"]  = { icon = "", color = "#ef596f", name = "Env" },
-        [".env"] = { icon = "", color = "#ef596f", name = "Env" },
-        ["lock"] = { icon = "", color = "#ef596f", name = "Lock" },
-        ["log"]  = { icon = "", color = "#89ca78", name = "Log" },
-        ["dart"] = { icon = "", color = "#2bbac5", name = "Dart" },
-        ["arb"]  = { icon = "", color = "#2bbac5", name = "Arb" },
-        ["freezed.dart"] = { icon = "", color = "#2bbac5", name = "FreezedDart" },
-        ["g.dart"] = { icon = "", color = "#2bbac5", name = "GeneratedDart" },
-        ["py"]   = { icon = "", color = "#e5c07b", name = "Python" },
-        ["pyi"]  = { icon = "", color = "#d19a66", name = "PythonStub" },
-        ["pyx"]  = { icon = "", color = "#d19a66", name = "Cython" },
-        ["toml"] = { icon = "", color = "#d19a66", name = "Toml" },
-        ["cfg"]  = { icon = "", color = "#5c6370", name = "Config" },
-        ["ini"]  = { icon = "", color = "#5c6370", name = "Ini" },
-        ["lua"]  = { icon = "", color = "#4aa5f0", name = "Lua" },
-        ["html"] = { icon = "", color = "#ef596f", name = "Html" },
-        ["css"]  = { icon = "", color = "#d55fde", name = "Css" },
-        ["scss"] = { icon = "", color = "#d55fde", name = "Scss" },
-        ["svg"]  = { icon = "", color = "#89ca78", name = "Svg" },
-        ["dockerfile"] = { icon = "", color = "#2bbac5", name = "Dockerfile" },
+        ["ts"] = { icon = "", color = C.blue, name = "TypeScript" },
+        ["tsx"] = { icon = "", color = C.blue, name = "TypeScriptReact" },
+        ["js"] = { icon = "", color = C.yellow, name = "JavaScript" },
+        ["jsx"] = { icon = "", color = C.yellow, name = "JavaScriptReact" },
+        ["json"] = { icon = "", color = C.orange, name = "Json" },
+        ["md"] = { icon = "", color = C.blue, name = "Markdown" },
+        ["yml"] = { icon = "", color = C.red, name = "Yaml" },
+        ["yaml"] = { icon = "", color = C.red, name = "Yaml" },
+        ["prisma"] = { icon = "", color = C.violet, name = "Prisma" },
+        ["env"] = { icon = "", color = C.yellow, name = "Env" },
+        [".env"] = { icon = "", color = C.yellow, name = "Env" },
+        ["lock"] = { icon = "", color = C.ash, name = "Lock" },
+        ["log"] = { icon = "", color = C.green, name = "Log" },
+        ["dart"] = { icon = "", color = C.aqua, name = "Dart" },
+        ["arb"] = { icon = "", color = C.aqua, name = "Arb" },
+        ["freezed.dart"] = { icon = "", color = C.aqua, name = "FreezedDart" },
+        ["g.dart"] = { icon = "", color = C.aqua, name = "GeneratedDart" },
+        ["py"] = { icon = "", color = C.yellow, name = "Python" },
+        ["pyi"] = { icon = "", color = C.orange, name = "PythonStub" },
+        ["pyx"] = { icon = "", color = C.orange, name = "Cython" },
+        ["toml"] = { icon = "", color = C.orange, name = "Toml" },
+        ["cfg"] = { icon = "", color = C.ash, name = "Config" },
+        ["ini"] = { icon = "", color = C.ash, name = "Ini" },
+        ["lua"] = { icon = "", color = C.blue, name = "Lua" },
+        ["html"] = { icon = "", color = C.red, name = "Html" },
+        ["css"] = { icon = "", color = C.violet, name = "Css" },
+        ["scss"] = { icon = "", color = C.violet, name = "Scss" },
+        ["svg"] = { icon = "", color = C.green, name = "Svg" },
+        ["dockerfile"] = { icon = "", color = C.aqua, name = "Dockerfile" },
       },
     },
   },
 
-  -- One Dark Pro statusline on ultra-dark background
+  -- Statusline: minimal, dragon-tinted modes on a true-black canvas
   {
     "nvim-lualine/lualine.nvim",
     opts = function(_, opts)
-      local onedark = {
-        normal = {
-          a = { bg = "#d55fde", fg = "#08080d", gui = "bold" },
-          b = { bg = "#14141c", fg = "#d55fde" },
-          c = { bg = "#040408", fg = "#5c6370" },
-        },
-        insert = {
-          a = { bg = "#4aa5f0", fg = "#08080d", gui = "bold" },
-          b = { bg = "#0a1020", fg = "#4aa5f0" },
-          c = { bg = "#040408", fg = "#5c6370" },
-        },
-        visual = {
-          a = { bg = "#2bbac5", fg = "#08080d", gui = "bold" },
-          b = { bg = "#0a1418", fg = "#2bbac5" },
-          c = { bg = "#040408", fg = "#5c6370" },
-        },
-        replace = {
-          a = { bg = "#ef596f", fg = "#08080d", gui = "bold" },
-          b = { bg = "#1a0a10", fg = "#ef596f" },
-          c = { bg = "#040408", fg = "#5c6370" },
-        },
-        command = {
-          a = { bg = "#e5c07b", fg = "#08080d", gui = "bold" },
-          b = { bg = "#1a1a0a", fg = "#e5c07b" },
-          c = { bg = "#040408", fg = "#5c6370" },
-        },
+      local function mode(accent)
+        return {
+          a = { bg = accent, fg = C.bg, gui = "bold" },
+          b = { bg = C.black4, fg = accent },
+          c = { bg = C.bg, fg = C.ash },
+        }
+      end
+      local dragon = {
+        normal = mode(C.blue),
+        insert = mode(C.green),
+        visual = mode(C.yellow),
+        replace = mode(C.red),
+        command = mode(C.aqua),
         inactive = {
-          a = { bg = "#040408", fg = "#3b3f4c", gui = "bold" },
-          b = { bg = "#040408", fg = "#3b3f4c" },
-          c = { bg = "#040408", fg = "#3b3f4c" },
+          a = { bg = C.bg, fg = C.black6, gui = "bold" },
+          b = { bg = C.bg, fg = C.black6 },
+          c = { bg = C.bg, fg = C.black6 },
         },
       }
 
       opts.options = vim.tbl_deep_extend("force", opts.options or {}, {
-        theme = onedark,
+        theme = dragon,
         component_separators = { left = "", right = "" },
         section_separators = { left = "", right = "" },
         globalstatus = true,
@@ -85,7 +105,7 @@ return {
     end,
   },
 
-  -- Dashboard
+  -- Sober dashboard — quiet NEOVIM wordmark instead of the hacker banner
   {
     "folke/snacks.nvim",
     opts = {
@@ -93,120 +113,151 @@ return {
         preset = {
           header = [[
 
-    > SYSTEM BREACH DETECTED . . . . . . . . . . . . . . . [OK]
-    > LOADING KERNEL MODULES . . . . . . . . . . . . . . . [OK]
-    > INITIALIZING NEURAL INTERFACE  . . . . . . . . . . . [OK]
-
-       ██╗████████╗███╗   ██╗ ██████╗ ██╗   ██╗███████╗██╗     ██╗     ██╗███████╗
-       ██║╚══██╔══╝████╗  ██║██╔═══██╗██║   ██║██╔════╝██║     ██║     ██║██╔════╝
-       ██║   ██║   ██╔██╗ ██║██║   ██║██║   ██║█████╗  ██║     ██║     ██║███████╗
-  ██   ██║   ██║   ██║╚██╗██║██║   ██║╚██╗ ██╔╝██╔══╝  ██║     ██║     ██║╚════██║
-  ╚█████╔╝   ██║   ██║ ╚████║╚██████╔╝ ╚████╔╝ ███████╗███████╗███████╗██║███████║
-   ╚════╝    ╚═╝   ╚═╝  ╚═══╝ ╚═════╝   ╚═══╝  ╚══════╝╚══════╝╚══════╝╚═╝╚══════╝
-
-    > ACCESS GRANTED — root@mainframe
-    > SESSION ACTIVE . . . . . . . . . . . . . . . . . . [READY]
-
-    ─────────────────────────────────────────────────────────────────────────────
-    0x4A 0x54 0x4E  ───  0x48 0x41 0x43 0x4B  ───  0x4D 0x4F 0x44 0x45]],
+     ██╗████████╗███╗   ██╗ ██████╗ ██╗   ██╗███████╗██╗     ██╗     ██╗███████╗
+     ██║╚══██╔══╝████╗  ██║██╔═══██╗██║   ██║██╔════╝██║     ██║     ██║██╔════╝
+     ██║   ██║   ██╔██╗ ██║██║   ██║██║   ██║█████╗  ██║     ██║     ██║███████╗
+██   ██║   ██║   ██║╚██╗██║██║   ██║╚██╗ ██╔╝██╔══╝  ██║     ██║     ██║╚════██║
+╚█████╔╝   ██║   ██║ ╚████║╚██████╔╝ ╚████╔╝ ███████╗███████╗███████╗██║███████║
+ ╚════╝    ╚═╝   ╚═╝  ╚═══╝ ╚═════╝   ╚═══╝  ╚══════╝╚══════╝╚══════╝╚═╝╚══════╝
+]],
         },
       },
     },
   },
 
-  -- Bufferline on ultra-dark background
+  -- Bufferline on true black; selected buffer subtly raised
   {
     "akinsho/bufferline.nvim",
     opts = {
+      options = {
+        separator_style = "thin",
+        indicator = { style = "underline" },
+      },
       highlights = {
-        fill                 = { bg = "#040408" },
-        background           = { bg = "#040408", fg = "#5c6370" },
-        buffer_visible       = { bg = "#040408", fg = "#7f848e" },
-        buffer_selected      = { bg = "#08080d", fg = "#abb2bf", bold = true, italic = false },
-        close_button         = { bg = "#040408", fg = "#5c6370" },
-        close_button_visible = { bg = "#040408", fg = "#7f848e" },
-        close_button_selected = { bg = "#08080d", fg = "#ef596f" },
-        tab                  = { bg = "#040408", fg = "#5c6370" },
-        tab_selected         = { bg = "#d55fde", fg = "#08080d", bold = true },
-        tab_separator        = { bg = "#040408", fg = "#040408" },
-        tab_separator_selected = { bg = "#d55fde", fg = "#d55fde" },
-        tab_close            = { bg = "#040408", fg = "#ef596f" },
-        separator            = { bg = "#040408", fg = "#040408" },
-        separator_visible    = { bg = "#040408", fg = "#040408" },
-        separator_selected   = { bg = "#08080d", fg = "#3b3f4c" },
-        indicator_visible    = { bg = "#040408", fg = "#3b3f4c" },
-        indicator_selected   = { bg = "#08080d", fg = "#d55fde" },
-        modified             = { bg = "#040408", fg = "#e5c07b" },
-        modified_visible     = { bg = "#040408", fg = "#e5c07b" },
-        modified_selected    = { bg = "#08080d", fg = "#e5c07b" },
-        duplicate            = { bg = "#040408", fg = "#3b3f4c", italic = true },
-        duplicate_visible    = { bg = "#040408", fg = "#5c6370", italic = true },
-        duplicate_selected   = { bg = "#08080d", fg = "#7f848e", italic = true },
-        diagnostic           = { bg = "#040408", fg = "#5c6370" },
-        diagnostic_visible   = { bg = "#040408", fg = "#5c6370" },
-        diagnostic_selected  = { bg = "#08080d", fg = "#4aa5f0" },
-        error                = { bg = "#040408", fg = "#5c6370" },
-        error_visible        = { bg = "#040408", fg = "#7f848e" },
-        error_selected       = { bg = "#08080d", fg = "#ef596f", bold = true },
-        error_diagnostic     = { bg = "#040408", fg = "#5c6370" },
-        error_diagnostic_visible  = { bg = "#040408", fg = "#7f848e" },
-        error_diagnostic_selected = { bg = "#08080d", fg = "#ef596f" },
-        warning              = { bg = "#040408", fg = "#5c6370" },
-        warning_visible      = { bg = "#040408", fg = "#7f848e" },
-        warning_selected     = { bg = "#08080d", fg = "#e5c07b", bold = true },
-        warning_diagnostic   = { bg = "#040408", fg = "#5c6370" },
-        warning_diagnostic_visible  = { bg = "#040408", fg = "#7f848e" },
-        warning_diagnostic_selected = { bg = "#08080d", fg = "#e5c07b" },
-        hint                 = { bg = "#040408", fg = "#5c6370" },
-        hint_visible         = { bg = "#040408", fg = "#5c6370" },
-        hint_selected        = { bg = "#08080d", fg = "#5c6370" },
-        info                 = { bg = "#040408", fg = "#5c6370" },
-        info_visible         = { bg = "#040408", fg = "#5c6370" },
-        info_selected        = { bg = "#08080d", fg = "#4aa5f0" },
-        pick                 = { bg = "#040408", fg = "#d55fde", bold = true },
-        pick_visible         = { bg = "#040408", fg = "#d55fde", bold = true },
-        pick_selected        = { bg = "#08080d", fg = "#d55fde", bold = true },
-        numbers              = { bg = "#040408", fg = "#5c6370" },
-        numbers_visible      = { bg = "#040408", fg = "#7f848e" },
-        numbers_selected     = { bg = "#08080d", fg = "#4aa5f0", bold = true },
+        fill = { bg = C.bg },
+        background = { bg = C.bg, fg = C.black6 },
+        buffer_visible = { bg = C.bg, fg = C.ash },
+        buffer_selected = { bg = C.bg, fg = C.white, bold = true, italic = false },
+        close_button = { bg = C.bg, fg = C.black6 },
+        close_button_visible = { bg = C.bg, fg = C.ash },
+        close_button_selected = { bg = C.bg, fg = C.red },
+        separator = { bg = C.bg, fg = C.bg },
+        separator_visible = { bg = C.bg, fg = C.bg },
+        separator_selected = { bg = C.bg, fg = C.bg },
+        indicator_visible = { bg = C.bg, fg = C.bg },
+        indicator_selected = { bg = C.bg, fg = C.blue },
+        modified = { bg = C.bg, fg = C.yellow },
+        modified_visible = { bg = C.bg, fg = C.yellow },
+        modified_selected = { bg = C.bg, fg = C.yellow },
+        duplicate = { bg = C.bg, fg = C.black6, italic = true },
+        duplicate_visible = { bg = C.bg, fg = C.ash, italic = true },
+        duplicate_selected = { bg = C.bg, fg = C.gray, italic = true },
+        error_selected = { bg = C.bg, fg = C.red, bold = true },
+        warning_selected = { bg = C.bg, fg = C.yellow, bold = true },
+        info_selected = { bg = C.bg, fg = C.blue },
+        hint_selected = { bg = C.bg, fg = C.ash },
+        pick = { bg = C.bg, fg = C.red, bold = true },
+        pick_visible = { bg = C.bg, fg = C.red, bold = true },
+        pick_selected = { bg = C.bg, fg = C.red, bold = true },
+        numbers_selected = { bg = C.bg, fg = C.blue, bold = true },
       },
     },
   },
 
-  -- Colorizer for CSS/Tailwind colors inline
+  -- Inline color swatches for CSS / Tailwind — catgoose fork (actively
+  -- maintained successor to NvChad/nvim-colorizer; better Tailwind + LSP).
   {
-    "NvChad/nvim-colorizer.lua",
-    event = "BufReadPost",
+    "catgoose/nvim-colorizer.lua",
+    event = "BufReadPre",
     opts = {
-      filetypes = { "css", "scss", "html", "javascript", "typescript", "javascriptreact", "typescriptreact", "lua" },
+      filetypes = {
+        "css",
+        "scss",
+        "sass",
+        "less",
+        "html",
+        "javascript",
+        "typescript",
+        "javascriptreact",
+        "typescriptreact",
+        "vue",
+        "svelte",
+        "lua",
+      },
       user_default_options = {
         css = true,
-        tailwind = true,
+        tailwind = "both", -- Tailwind class colors via name parser + LSP
         mode = "virtualtext",
         virtualtext = "■",
+        virtualtext_inline = true,
       },
     },
+    config = function(_, opts)
+      require("colorizer").setup(opts)
+    end,
   },
 
-  -- Smooth scrolling
-  {
-    "karb94/neoscroll.nvim",
-    event = "VeryLazy",
-    opts = {
-      mappings = { "<C-u>", "<C-d>", "<C-b>", "<C-f>", "zt", "zz", "zb" },
-      hide_cursor = true,
-      respect_scrolloff = true,
-    },
-  },
-
-  -- Subtle window separator lines
+  -- Subtle window separator lines (dragon grey)
   {
     "nvim-zh/colorful-winsep.nvim",
     event = "WinNew",
     opts = {
       hi = {
-        fg = "#3b3f4c",
+        fg = C.black5,
+        bg = C.bg,
       },
+    },
+  },
+
+  -- Floating filename in the top-right corner of each window
+  {
+    "b0o/incline.nvim",
+    event = "BufReadPre",
+    opts = function()
+      local devicons = require("nvim-web-devicons")
+      return {
+        window = {
+          padding = 0,
+          margin = { horizontal = 0, vertical = 0 },
+        },
+        hide = {
+          cursorline = true,
+        },
+        highlight = {
+          groups = {
+            InclineNormal = { guibg = C.bg_alt, guifg = C.gray },
+            InclineNormalNC = { guibg = C.bg, guifg = C.black6 },
+          },
+        },
+        render = function(props)
+          local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
+          if filename == "" then
+            filename = "[No Name]"
+          end
+          local ft_icon, ft_color = devicons.get_icon_color(filename)
+          local modified = vim.bo[props.buf].modified
+          return {
+            ft_icon and { " ", ft_icon, " ", guifg = ft_color } or "",
+            " ",
+            { filename, gui = modified and "bold,italic" or "bold" },
+            modified and { " ●", guifg = C.yellow } or "",
+            " ",
+          }
+        end,
+      }
+    end,
+  },
+
+  -- Inline motion hints (great for muscle memory; toggle off when ready)
+  {
+    "tris203/precognition.nvim",
+    cmd = { "Precognition" },
+    keys = {
+      { "<leader>up", "<cmd>Precognition toggle<cr>", desc = "Toggle Precognition" },
+    },
+    opts = {
+      startVisible = false,
+      showBlankVirtLine = true,
     },
   },
 }

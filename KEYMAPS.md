@@ -1,1032 +1,1405 @@
-# Neovim Keymaps Reference — JTNOVELLIS
+# Neovim Manual — Keymaps & Usage (JTNOVELLIS)
 
-> Leader key: `<Space>`
+Complete reference for this LazyVim-based Neovim configuration.
+
+- **Leader** = `Space` · **Local leader** = `Space`
+- Built on [LazyVim](https://www.lazyvim.org/). Most keymaps below are inherited from
+  LazyVim core/extras; sections marked **(custom)** are defined in this config's own files.
+- Theme: `kanagawa-dragon` on a true-black background. Picker/completion: `snacks.nvim` +
+  `blink.cmp`. File explorer: `oil.nvim` (neo-tree disabled).
+- A key shown like `<leader>ff` means press `Space` then `f` then `f`.
+
+## How to discover keymaps live
+
+| Key / Command       | What it does                                              |
+| ------------------- | -------------------------------------------------------- |
+| `<leader>?`         | which-key: show all keymaps for the current buffer       |
+| `<leader>sk`        | Search every keymap (fuzzy picker)                       |
+| `<leader>` (wait)   | which-key popup appears showing the next possible keys   |
+| `:LazyExtras`       | Browse/enable LazyVim language & feature extras          |
+| `:Lazy`             | Plugin manager UI (`<leader>l`)                          |
+| `:checkhealth`      | Diagnose plugin/LSP/treesitter issues                    |
 
 ---
 
 ## Table of Contents
 
-1. [Vim Fundamentals — Modes](#1-vim-fundamentals--modes)
-2. [Navigation — Moving Fast](#2-navigation--moving-fast)
-3. [Editing — Insert, Delete, Change](#3-editing--insert-delete-change)
-4. [Selection — Visual Mode](#4-selection--visual-mode)
-5. [Copy, Paste, Registers](#5-copy-paste-registers)
-6. [Search and Replace](#6-search-and-replace)
-7. [Text Objects — Surgical Editing](#7-text-objects--surgical-editing)
-8. [Multi-Cursor & Repeat](#8-multi-cursor--repeat)
-9. [File Navigation](#9-file-navigation)
-10. [Buffers & Windows](#10-buffers--windows)
-11. [LSP — Code Intelligence](#11-lsp--code-intelligence)
-12. [Completions](#12-completions)
-13. [Formatting & Linting](#13-formatting--linting)
-14. [Search Across Files (Telescope/Snacks)](#14-search-across-files)
-15. [Git](#15-git)
-16. [Debugging (DAP)](#16-debugging-dap)
-17. [Testing (Neotest)](#17-testing-neotest)
-18. [Flutter / Dart](#18-flutter--dart)
-19. [Python](#19-python)
-20. [Diagnostics & Trouble](#20-diagnostics--trouble)
-21. [Flash — Jump Anywhere](#21-flash--jump-anywhere)
-22. [Terminal](#22-terminal)
-23. [Misc & UI](#23-misc--ui)
-24. [Code Folding (nvim-ufo)](#24-code-folding-nvim-ufo)
-25. [Obsidian Notes](#25-obsidian-notes)
-26. [Vim Power Combos](#26-vim-power-combos)
+**Quick start**
+- [Cheatsheet — 30 most-used keys](#cheatsheet--30-most-used-keys)
+- [Leader-prefix map](#leader-prefix-map)
+
+**Part I — Vim Fundamentals**
+- [1. Modes](#1-modes)
+- [2. Motions & Navigation](#2-motions--navigation)
+- [3. Editing & Operators](#3-editing--operators)
+- [4. Visual / Selection](#4-visual--selection)
+- [5. Registers & Clipboard](#5-registers--clipboard)
+- [6. Search & Replace](#6-search--replace)
+- [7. Built-in Text Objects](#7-built-in-text-objects)
+- [8. Marks, Jumps, Macros, Dot-Repeat](#8-marks-jumps-macros-dot-repeat)
+
+**Part II — Config Core (LazyVim)**
+- [9. General Editing](#9-general-editing)
+- [10. Windows & Splits](#10-windows--splits)
+- [11. Buffers](#11-buffers)
+- [12. Tabs](#12-tabs)
+- [13. UI Toggles](#13-ui-toggles)
+
+**Part III — Finding & Navigating**
+- [14. Pickers (files, grep, everything)](#14-pickers-files-grep-everything)
+- [15. Search Namespace `<leader>s`](#15-search-namespace-leaders)
+- [16. Flash — Jump Anywhere](#16-flash--jump-anywhere)
+- [17. Oil — File Explorer](#17-oil--file-explorer)
+- [18. Symbols & Outline](#18-symbols--outline)
+
+**Part IV — Coding**
+- [19. LSP — Code Intelligence](#19-lsp--code-intelligence)
+- [20. Completion (blink.cmp)](#20-completion-blinkcmp)
+- [21. Diagnostics & Trouble](#21-diagnostics--trouble)
+- [22. Formatting & Linting](#22-formatting--linting)
+- [23. Refactoring](#23-refactoring)
+- [24. Extra Text Objects & Surround](#24-extra-text-objects--surround)
+- [25. Treesitter Selection & Motions](#25-treesitter-selection--motions)
+- [26. Multi-Cursor](#26-multi-cursor)
+- [27. Code Folding](#27-code-folding)
+- [28. Comments & Auto-tags](#28-comments--auto-tags)
+
+**Part V — Languages**
+- [29. TypeScript / JavaScript / React](#29-typescript--javascript--react)
+- [30. Python](#30-python)
+- [31. Flutter / Dart](#31-flutter--dart)
+- [32. Markdown](#32-markdown)
+
+**Part VI — Git**
+- [33. Gitsigns — Hunks & Blame](#33-gitsigns--hunks--blame)
+- [34. Neogit & Diffview](#34-neogit--diffview)
+- [35. Git Pickers & Browse](#35-git-pickers--browse)
+
+**Part VII — Run / Test / Debug / Data**
+- [36. Testing (Neotest)](#36-testing-neotest)
+- [37. Debugging (DAP)](#37-debugging-dap)
+- [38. HTTP Client (kulala)](#38-http-client-kulala)
+- [39. Database (dadbod)](#39-database-dadbod)
+
+**Part VIII — Misc & Productivity**
+- [40. Yank Ring (yanky)](#40-yank-ring-yanky)
+- [41. Sessions](#41-sessions)
+- [42. Terminal](#42-terminal)
+- [43. Notifications & Noice](#43-notifications--noice)
+- [44. Scratch, Profiler & Toggles](#44-scratch-profiler--toggles)
+
+**Part IX — Reference**
+- [45. Plugin Catalog](#45-plugin-catalog)
+- [46. Config Behaviors](#46-config-behaviors)
+- [47. Workflow Walkthroughs](#47-workflow-walkthroughs)
+- [48. Key Precedence Notes](#48-key-precedence-notes)
+- [49. Vim Power Combos](#49-vim-power-combos)
 
 ---
 
-## 1. Vim Fundamentals — Modes
+## Cheatsheet — 30 most-used keys
 
-| Key | Action |
-|-----|--------|
-| `i` | Insert mode (before cursor) |
-| `a` | Insert mode (after cursor) |
-| `I` | Insert at beginning of line |
-| `A` | Insert at end of line |
-| `o` | New line below and insert |
-| `O` | New line above and insert |
-| `v` | Visual mode (character) |
-| `V` | Visual mode (line) |
-| `<C-v>` | Visual block mode (column select) |
-| `R` | Replace mode (overwrite) |
-| `<Esc>` / `jk` | Return to Normal mode |
-| `:` | Command mode |
+The bindings you'll reach for every day.
 
----
-
-## 2. Navigation — Moving Fast
-
-### Basic Movement
-
-| Key | Action |
-|-----|--------|
-| `h` `j` `k` `l` | Left, Down, Up, Right |
-| `w` | Next word start |
-| `b` | Previous word start |
-| `e` | Next word end |
-| `W` `B` `E` | Same but for WORDS (whitespace-delimited) |
-| `0` | Start of line |
-| `^` | First non-blank character |
-| `$` | End of line |
-| `_` | First non-blank (like `^`) |
-
-### Line Navigation
-
-| Key | Action |
-|-----|--------|
-| `f{char}` | Jump to next `{char}` on line |
-| `F{char}` | Jump to previous `{char}` on line |
-| `t{char}` | Jump to just before next `{char}` |
-| `T{char}` | Jump to just after previous `{char}` |
-| `;` | Repeat last `f`/`F`/`t`/`T` forward |
-| `,` | Repeat last `f`/`F`/`t`/`T` backward |
-
-### Screen & File Navigation
-
-| Key | Action |
-|-----|--------|
-| `gg` | Go to first line |
-| `G` | Go to last line |
-| `{number}G` | Go to line number |
-| `{number}gg` | Go to line number |
-| `<C-u>` | Scroll half page up |
-| `<C-d>` | Scroll half page down |
-| `<C-b>` | Scroll full page up |
-| `<C-f>` | Scroll full page down |
-| `H` | Move cursor to top of screen |
-| `M` | Move cursor to middle of screen |
-| `L` | Move cursor to bottom of screen |
-| `zz` | Center screen on cursor |
-| `zt` | Scroll cursor to top |
-| `zb` | Scroll cursor to bottom |
-| `%` | Jump to matching bracket `()` `{}` `[]` |
-| `{` | Jump to previous empty line (paragraph up) |
-| `}` | Jump to next empty line (paragraph down) |
-
-### Jump List
-
-| Key | Action |
-|-----|--------|
-| `<C-o>` | Jump back (previous location) |
-| `<C-i>` | Jump forward (next location) |
-| `''` | Jump to last position before jump |
-| `gi` | Go to last insert position and enter insert |
+| Key             | Action                                       |
+| --------------- | -------------------------------------------- |
+| `<leader><space>` | Find files (root dir)                      |
+| `<leader>/`     | Grep across project                          |
+| `<leader>,`     | Switch buffer                                |
+| `<leader>e`     | File explorer (snacks) · `-` opens Oil       |
+| `<S-h>` / `<S-l>` | Previous / next buffer                     |
+| `<leader>bd`    | Delete buffer                                |
+| `<C-h/j/k/l>`   | Move between windows                         |
+| `s`             | Flash jump (2-char)                          |
+| `gd`            | Go to definition                             |
+| `gr`            | References                                   |
+| `K`             | Hover docs (or peek fold)                    |
+| `<leader>ca`    | Code action                                  |
+| `<leader>cr`    | Rename symbol                                |
+| `<leader>cf`    | Format buffer                                |
+| `]d` / `[d`     | Next / prev diagnostic                       |
+| `<leader>cd`    | Line diagnostics                             |
+| `]h` / `[h`     | Next / prev git hunk                         |
+| `<leader>gg`    | Lazygit                                      |
+| `<leader>gn`    | Neogit (custom)                              |
+| `<leader>p`     | Yank history                                 |
+| `gcc`           | Toggle comment line                          |
+| `<leader>-` / `<leader>\|` | Split below / right               |
+| `<C-s>`         | Save file                                    |
+| `<leader>qq`    | Quit all                                     |
+| `<leader>l`     | Lazy (plugins)                               |
+| `<leader>fn`    | New file                                     |
+| `<leader>sr`    | Search & replace project-wide (grug-far)     |
+| `<leader>xx`    | Diagnostics list (Trouble)                   |
+| `za`            | Toggle fold                                  |
+| `<leader>?`     | Show all keymaps (which-key)                 |
 
 ---
 
-## 3. Editing — Insert, Delete, Change
+## Leader-prefix map
 
-### Delete (cuts to register)
+What each `<leader>` group is for. Press the prefix and wait for which-key.
 
-| Key | Action |
-|-----|--------|
-| `x` | Delete character under cursor |
-| `X` | Delete character before cursor |
-| `dd` | Delete entire line |
-| `D` | Delete from cursor to end of line |
-| `dw` | Delete word forward |
-| `db` | Delete word backward |
-| `d$` | Delete to end of line |
-| `d0` | Delete to start of line |
-| `dG` | Delete to end of file |
-| `dgg` | Delete to start of file |
-| `dt{char}` | Delete until `{char}` |
-| `df{char}` | Delete through `{char}` |
-
-### Change (delete + insert mode)
-
-| Key | Action |
-|-----|--------|
-| `cc` | Change entire line |
-| `C` | Change from cursor to end of line |
-| `cw` | Change word forward |
-| `cb` | Change word backward |
-| `ci"` | Change inside quotes |
-| `ci(` | Change inside parentheses |
-| `ci{` | Change inside braces |
-| `ct{char}` | Change until `{char}` |
-| `s` | Delete char and enter insert (substitute) |
-| `S` | Delete line and enter insert |
-
-### Undo / Redo
-
-| Key | Action |
-|-----|--------|
-| `u` | Undo |
-| `<C-r>` | Redo |
-| `.` | Repeat last edit command |
-| `<leader>su` | Undo tree (visual undo history) |
-
-### Indentation
-
-| Key | Action |
-|-----|--------|
-| `>>` | Indent line right |
-| `<<` | Indent line left |
-| `>` (visual) | Indent selection right |
-| `<` (visual) | Indent selection left |
-| `==` | Auto-indent line |
-| `=` (visual) | Auto-indent selection |
-| `gg=G` | Auto-indent entire file |
-
-### Join & Break Lines
-
-| Key | Action |
-|-----|--------|
-| `J` | Join current line with next |
-| `gJ` | Join without adding space |
-| `o` / `O` | Open new line below / above |
-| `]<Space>` | Add empty line below cursor |
-| `[<Space>` | Add empty line above cursor |
-
-### Case
-
-| Key | Action |
-|-----|--------|
-| `~` | Toggle case of character |
-| `gUU` | Uppercase entire line |
-| `guu` | Lowercase entire line |
-| `gU{motion}` | Uppercase with motion (e.g. `gUw`) |
-| `gu{motion}` | Lowercase with motion (e.g. `guw`) |
+| Prefix         | Group                                                    |
+| -------------- | -------------------------------------------------------- |
+| `<leader>f`    | **Find / files** — files, recent, projects, explorer     |
+| `<leader>s`    | **Search** — grep, symbols, history, registers, TODOs    |
+| `<leader>c`    | **Code** — LSP actions, rename, format; `cp` package-info |
+| `<leader>r`    | **Refactor** (custom) — extract / inline / debug-print    |
+| `<leader>g`    | **Git** — lazygit, status, log, blame; `gh` hunks; `gn` neogit |
+| `<leader>x`    | **Diagnostics / Trouble** — lists, symbols, TODOs         |
+| `<leader>b`    | **Buffers** — delete, pin, navigate                       |
+| `<leader>w`    | **Windows** — split, close, zoom                          |
+| `<leader>u`    | **UI toggles** — wrap, spell, diagnostics, theme, etc.    |
+| `<leader>q`    | **Sessions / quit**                                       |
+| `<leader>t`    | **Test** (Neotest) — run, watch, summary                  |
+| `<leader>d`    | **Debug** (DAP) — breakpoints, step, REPL; `dP` python    |
+| `<leader>F`    | **Flutter** (custom) — run, reload, devices, pub          |
+| `<leader>R`    | **Rest / HTTP** (kulala) — send, env, inspect             |
+| `<leader>D`    | **Database** (custom) — DBUI, connections                 |
+| `<leader>m`    | **Multi-cursor** (custom)                                 |
+| `<leader><tab>`| **Tabs**                                                  |
+| `<leader>n`    | **Notifications**                                         |
+| `<leader>.`    | **Scratch buffer**                                        |
 
 ---
 
-## 4. Selection — Visual Mode
+# Part I — Vim Fundamentals
 
-| Key | Action |
-|-----|--------|
-| `v` | Character-wise visual |
-| `V` | Line-wise visual |
-| `<C-v>` | Block visual (column select) |
-| `gv` | Re-select last visual selection |
-| `o` (in visual) | Jump to other end of selection |
-| `vit` | Select inside HTML/JSX tag |
-| `vat` | Select around HTML/JSX tag |
-| `vi"` | Select inside double quotes |
-| `vi'` | Select inside single quotes |
-| `` vi` `` | Select inside backticks |
-| `vi(` / `vib` | Select inside parentheses |
-| `vi{` / `viB` | Select inside braces |
-| `vi[` | Select inside brackets |
-| `vip` | Select inside paragraph |
-| `viw` | Select inside word |
-| `V{motion}` | Select lines with motion |
-| `<C-Space>` | Treesitter incremental selection (expand) |
+Generic Vim/Neovim mechanics. If you already know Vim, skip to [Part II](#part-ii--config-core-lazyvim).
 
----
+## 1. Modes
 
-## 5. Copy, Paste, Registers
+| Key       | Action                                            |
+| --------- | ------------------------------------------------- |
+| `i` / `a` | Insert before / after cursor                      |
+| `I` / `A` | Insert at line start / end                        |
+| `o` / `O` | Open line below / above and insert                |
+| `v`       | Visual (character) mode                            |
+| `V`       | Visual line mode                                   |
+| `<C-v>`   | Visual block mode                                  |
+| `R`       | Replace mode                                       |
+| `:`       | Command-line mode                                  |
+| `<Esc>`   | Return to Normal mode (also clears search hl)      |
 
-### Basic
+**Tip:** In this config `<Esc>` in normal mode also clears `hlsearch` and resets multicursor.
 
-| Key | Action |
-|-----|--------|
-| `yy` | Yank (copy) entire line |
-| `Y` | Yank from cursor to end of line |
-| `yw` | Yank word |
-| `y$` | Yank to end of line |
-| `y{motion}` | Yank with any motion |
-| `p` | Paste after cursor |
-| `P` | Paste before cursor |
-| `]p` | Paste and auto-indent |
+## 2. Motions & Navigation
 
-### Registers
+### Basic movement
 
-| Key | Action |
-|-----|--------|
-| `"ay` | Yank into register `a` |
-| `"ap` | Paste from register `a` |
-| `"+y` | Yank to system clipboard |
-| `"+p` | Paste from system clipboard |
-| `"0p` | Paste last yank (not deleted text) |
-| `"_d` | Delete to black hole (don't overwrite register) |
-| `<leader>s"` | Browse registers |
+| Key             | Action                              |
+| --------------- | ----------------------------------- |
+| `h` `j` `k` `l` | Left, Down, Up, Right               |
+| `j` / `k`       | Down/Up by **visual** line (wrap-aware in this config) |
+| `w` / `W`       | Next word / WORD start              |
+| `e` / `E`       | Next word / WORD end                |
+| `b` / `B`       | Previous word / WORD start          |
+| `0` / `^` / `$` | Line start / first non-blank / end  |
+| `gg` / `G`      | First / last line                   |
+| `{` / `}`       | Previous / next paragraph           |
+| `%`             | Matching bracket                    |
+| `f{c}` / `F{c}` | Jump to next/prev char `{c}` on line |
+| `t{c}` / `T{c}` | Jump till before next/prev char     |
+| `;` / `,`       | Repeat last `f/t` forward / backward |
 
-**Pro tip:** When you delete with `d`, it overwrites your yank register. Use `"0p` to paste what you last yanked, or `"_d` to delete without overwriting.
+### Scroll & screen
 
-### Yank History / Clipboard (yanky.nvim)
+| Key       | Action                                  |
+| --------- | --------------------------------------- |
+| `<C-d>` / `<C-u>` | Half page down / up              |
+| `<C-f>` / `<C-b>` | Full page forward / back         |
+| `zz` / `zt` / `zb` | Center / top / bottom cursor line |
+| `H` / `M` / `L`   | Top / middle / bottom of screen  |
 
-| Key | Action |
-|-----|--------|
-| `<leader>p` | Open yank history picker (browse & paste) |
-| `p` | Paste after cursor (enhanced by yanky) |
-| `P` | Paste before cursor (enhanced by yanky) |
-| `<C-p>` | Cycle to previous yank (after pasting) |
-| `<C-n>` | Cycle to next yank (after pasting) |
+**Note:** `scrolloff=8` keeps 8 lines of context above/below the cursor at all times.
 
-**Workflow:** Yank multiple things throughout your session, then press `<leader>p` to browse your full clipboard history and pick what to paste. Or paste with `p` and immediately cycle through older yanks with `<C-p>` / `<C-n>`.
+## 3. Editing & Operators
 
-### Visual Mode Paste
+Operators combine with motions/text-objects: `{operator}{motion}`.
 
-| Key | Action |
-|-----|--------|
-| `v{select}p` | Replace selection with register (overwrites register) |
-| `v{select}P` | Replace selection without overwriting register |
+| Operator | Action            |
+| -------- | ----------------- |
+| `d`      | Delete            |
+| `c`      | Change (delete + insert) |
+| `y`      | Yank (copy)       |
+| `>` / `<`| Indent / dedent   |
+| `=`      | Auto-indent       |
+| `gu` / `gU` | Lowercase / uppercase |
+| `g~`     | Toggle case       |
 
----
+| Key       | Action                                  |
+| --------- | --------------------------------------- |
+| `x` / `X` | Delete char under / before cursor       |
+| `r{c}`    | Replace single char with `{c}`          |
+| `dd` / `cc` / `yy` | Delete / change / yank whole line |
+| `D` / `C` / `Y` | To end of line                    |
+| `J` / `gJ`| Join lines (with / without space)       |
+| `u` / `<C-r>` | Undo / redo                         |
+| `.`       | Repeat last change                      |
 
-## 6. Search and Replace
+**Note:** `s` and `S` are remapped to **Flash** in this config (see [§16](#16-flash--jump-anywhere)).
+For the builtin substitute use `cl` (= `s`) and `cc` (= `S`).
 
-### In-File Search
+**Move lines:**
 
-| Key | Action |
-|-----|--------|
-| `/pattern` | Search forward |
-| `?pattern` | Search backward |
-| `n` | Next match |
-| `N` | Previous match |
-| `*` | Search forward for word under cursor |
-| `#` | Search backward for word under cursor |
-| `<Esc>` | Clear search highlight (LazyVim) |
+| Key       | Action                  |
+| --------- | ----------------------- |
+| `<A-j>`   | Move line/selection down |
+| `<A-k>`   | Move line/selection up   |
 
-### Search and Replace
+## 4. Visual / Selection
 
-| Key | Action |
-|-----|--------|
-| `:%s/old/new/g` | Replace all in file |
-| `:%s/old/new/gc` | Replace all with confirmation |
-| `:s/old/new/g` | Replace all on current line |
-| `:%s/old/new/gi` | Replace all case-insensitive |
-| `<leader>sr` | Search and Replace (Spectre) |
+| Key       | Action                                       |
+| --------- | -------------------------------------------- |
+| `v` / `V` / `<C-v>` | Char / line / block visual         |
+| `gv`      | Reselect last visual selection               |
+| `o`       | Jump to other end of selection               |
+| `>` / `<` | Indent / dedent (stays in visual here)       |
+| `=`       | Auto-indent selection                        |
+| `:`       | Start `:` command on the range               |
+| `<C-v>` then `I`/`A` then `<Esc>` | Block insert/append on all rows |
 
-### Replace Tricks
+## 5. Registers & Clipboard
 
-| Pattern | Action |
-|---------|--------|
-| `:%s/\<word\>/new/g` | Replace whole word only |
-| `:%s/pattern//gn` | Count matches (don't replace) |
-| `:5,20s/old/new/g` | Replace in line range 5-20 |
-| `:'<,'>s/old/new/g` | Replace in visual selection |
-| `:%s/$/;/` | Append `;` to every line |
-| `:%s/^\s\+//` | Remove leading whitespace |
+| Key       | Action                                      |
+| --------- | ------------------------------------------- |
+| `"{r}y`   | Yank into register `{r}`                     |
+| `"{r}p`   | Paste from register `{r}`                    |
+| `"+y` / `"+p` | Yank / paste system clipboard            |
+| `"0p`     | Paste last yank (not affected by deletes)    |
+| `"_d`     | Delete to black-hole (no register clobber)   |
+| `:reg`    | Show all registers                           |
 
----
+**Note:** `yanky.nvim` augments `y`/`p` with a yank ring — see [§40](#40-yank-ring-yanky).
 
-## 7. Text Objects — Surgical Editing
+## 6. Search & Replace
 
-Text objects work with `d` (delete), `c` (change), `y` (yank), `v` (select).
+| Key       | Action                                       |
+| --------- | -------------------------------------------- |
+| `/{pat}`  | Search forward                               |
+| `?{pat}`  | Search backward                              |
+| `n` / `N` | Next / previous match (normal mode)          |
+| `*` / `#` | Search word under cursor fwd / back          |
+| `:%s/old/new/g` | Replace in file                        |
+| `:%s/old/new/gc` | Replace with confirm                  |
+| `<Esc>`   | Clear search highlight                        |
+| `<leader>ur` | Redraw / clear hlsearch / update diff      |
+| `<leader>sr` | Project-wide find & replace (grug-far)     |
 
-Format: `{operator}{a/i}{object}`
-- `a` = around (includes delimiters)
-- `i` = inside (excludes delimiters)
+**Note:** in operator-pending/visual mode `n` is a text-object (`nearEoL`), not "next match"
+— see [§48](#48-key-precedence-notes).
 
-| Text Object | Inside `i` | Around `a` | Description |
-|-------------|-----------|-----------|-------------|
-| `w` | `ciw` | `caw` | word |
-| `W` | `ciW` | `caW` | WORD (whitespace-delimited) |
-| `s` | `cis` | `cas` | sentence |
-| `p` | `cip` | `cap` | paragraph |
-| `"` | `ci"` | `ca"` | double quotes |
-| `'` | `ci'` | `ca'` | single quotes |
-| `` ` `` | `` ci` `` | `` ca` `` | backticks |
-| `(` / `)` / `b` | `ci(` | `ca(` | parentheses |
-| `{` / `}` / `B` | `ci{` | `ca{` | curly braces |
-| `[` / `]` | `ci[` | `ca[` | square brackets |
-| `<` / `>` | `ci<` | `ca<` | angle brackets |
-| `t` | `cit` | `cat` | HTML/JSX tag content |
+## 7. Built-in Text Objects
 
-### Common Combos for Web Dev
+Format: `{operator}{a|i}{object}`. `i` = inside, `a` = around (includes delimiters).
 
-| Combo | Action |
-|-------|--------|
-| `cit` | Change content inside JSX/HTML tag |
-| `dat` | Delete entire HTML/JSX tag (with element) |
-| `ci"` | Change string content |
-| `ca"` | Change string including quotes |
-| `di{` | Delete inside `{ }` (JSX expression) |
-| `ci(` | Change function arguments |
-| `yit` | Copy tag content |
-| `vat` | Select entire JSX element |
+| Object | `i` example | `a` example | Selects                   |
+| ------ | ----------- | ----------- | ------------------------- |
+| `w`    | `ciw`       | `caw`       | word                      |
+| `W`    | `ciW`       | `caW`       | WORD                      |
+| `s`    | `cis`       | `cas`       | sentence                  |
+| `p`    | `cip`       | `cap`       | paragraph                 |
+| `"` `'` `` ` `` | `ci"` | `ca"`     | quotes                    |
+| `(` `)` `b` | `cib`   | `cab`       | parentheses               |
+| `{` `}` `B` | `ciB`   | `caB`       | braces                    |
+| `[` `]` | `ci[`      | `ca[`       | brackets                  |
+| `<` `>` | `ci<`      | `ca<`       | angle brackets            |
+| `t`    | `cit`       | `cat`       | HTML/JSX tag              |
 
-### Surround (mini.surround)
+**This config adds many more** (function, class, value, key, subword, etc.) via mini.ai and
+nvim-various-textobjs — see [§24](#24-extra-text-objects--surround).
 
-Add, delete, or replace surrounding pairs (quotes, brackets, tags).
+## 8. Marks, Jumps, Macros, Dot-Repeat
 
-| Key | Action | Example |
-|-----|--------|---------|
-| `gsa{motion}{char}` | Add surrounding | `gsaiw"` → wrap word in `"` |
-| `gsd{char}` | Delete surrounding | `gsd"` → remove surrounding `"` |
-| `gsr{old}{new}` | Replace surrounding | `gsr"'` → change `"` to `'` |
-| `gsf{char}` | Find surrounding (right) | |
-| `gsF{char}` | Find surrounding (left) | |
-| `gsh{char}` | Highlight surrounding | |
+| Key       | Action                                       |
+| --------- | -------------------------------------------- |
+| `m{a-z}`  | Set local mark                               |
+| `` `{a-z} `` | Jump to mark (exact position)             |
+| `'{a-z}`  | Jump to mark (line)                          |
+| `` `` ``  | Jump back to position before last jump       |
+| `<C-o>` / `<C-i>` | Jump list back / forward             |
+| `g;` / `g,` | Older / newer change position              |
+| `q{a-z}`  | Record macro into register                   |
+| `q`       | Stop recording                               |
+| `@{a-z}`  | Play macro · `@@` repeat last                |
+| `{n}@{a-z}` | Play macro `n` times                       |
+| `:%norm @a` | Run macro `a` on every line                |
 
-**Common surround combos:**
-
-| Combo | Result |
-|-------|--------|
-| `gsaiw"` | `word` → `"word"` |
-| `gsaiw(` | `word` → `( word )` |
-| `gsaiw)` | `word` → `(word)` (no spaces) |
-| `gsa2iw<div>` | `some text` → `<div>some text</div>` |
-| `gsd"` | `"word"` → `word` |
-| `gsr"'` | `"word"` → `'word'` |
-| `gsr({` | `(args)` → `{args}` |
+**Pickers for these:** `<leader>sj` (jumps), `<leader>sm` (marks), `<leader>s"` (registers).
 
 ---
 
-## 8. Multi-Cursor & Repeat
+# Part II — Config Core (LazyVim)
 
-### The Dot Command (Most Powerful)
+Keymaps LazyVim provides out of the box (no custom config needed).
 
-| Key | Action |
-|-----|--------|
-| `.` | Repeat last change |
-| `n.` | Find next match and repeat change |
-| `ciw` + new word + `Esc` then `n.n.n.` | Find and replace one by one |
+## 9. General Editing
 
-### Macros
+| Key       | Action                                       |
+| --------- | -------------------------------------------- |
+| `<C-s>`   | Save file (normal/insert/visual)             |
+| `<A-j>` / `<A-k>` | Move line/selection down / up        |
+| `<` / `>` | Indent left/right and stay in visual mode    |
+| `gco`     | Add comment line below and insert            |
+| `gcO`     | Add comment line above and insert            |
+| `gcc`     | Toggle comment current line                  |
+| `gc{motion}` | Toggle comment over motion (e.g. `gcap`)  |
+| `<leader>fn` | New file                                  |
+| `<leader>K` | Keywordprg (man/help for word)             |
+| `i` `,` `.` `;` (insert) | Add an undo break-point (finer undo) |
+| `<leader>l` | Lazy plugin manager                        |
+| `<leader>L` | LazyVim changelog                          |
+| `<leader>qq` | Quit all                                  |
 
-| Key | Action |
-|-----|--------|
-| `q{letter}` | Start recording macro into register |
-| `q` | Stop recording |
-| `@{letter}` | Play macro |
-| `@@` | Repeat last macro |
-| `10@a` | Play macro `a` 10 times |
-| (visual) `:norm @a` | Run macro on each selected line |
+## 10. Windows & Splits
 
-### Block Editing (Multi-Cursor Alternative)
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<C-h>` / `<C-j>` / `<C-k>` / `<C-l>` | Move to left/down/up/right window |
+| `<C-Up>` / `<C-Down>` | Increase / decrease height  |
+| `<C-Left>` / `<C-Right>` | Decrease / increase width |
+| `<leader>-` | Split window below                |
+| `<leader>\|` | Split window right               |
+| `<leader>wd` | Delete window                     |
+| `<leader>wm` | Toggle window maximize (zoom)     |
+| `<leader>w-` / `<leader>w\|` | Split below / right (under `w`) |
+| `<C-w><space>` | Window hydra mode (which-key)   |
 
-1. `<C-v>` — Enter block visual
-2. Select column with `j`/`k`
-3. `I` to insert at beginning, or `A` to append
-4. Type your text
-5. `<Esc>` — Applied to all lines
+## 11. Buffers
 
----
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<S-h>` / `[b` | Previous buffer                 |
+| `<S-l>` / `]b` | Next buffer                     |
+| `[B` / `]B` | Move buffer left / right          |
+| `<leader>bb` / `` <leader>` `` | Switch to other (alternate) buffer |
+| `<leader>bd` | Delete buffer (keep window)       |
+| `<leader>bD` | Delete buffer and window          |
+| `<leader>bo` | Delete other buffers              |
+| `<leader>bl` / `<leader>br` | Delete buffers left / right of current |
+| `<leader>bp` | Toggle pin buffer                 |
+| `<leader>bP` | Delete non-pinned buffers         |
+| `<leader>,` | Buffer picker                      |
 
-## 9. File Navigation
+**Tip:** the bufferline shows pinned buffers and modified (`●`) markers; `incline.nvim` shows
+the filename floating in each window's top-right corner.
 
-### Oil (File Explorer)
+## 12. Tabs
 
-| Key | Action |
-|-----|--------|
-| `-` | Open parent directory (Oil) |
-| `<leader>fo` | Open Oil in floating window |
-| `<CR>` | Open file/directory |
-| `-` (in Oil) | Go to parent directory |
-| `q` | Close Oil |
-| `<C-v>` | Open in vertical split |
-| `<C-s>` | Open in horizontal split |
-| `<C-t>` | Open in new tab |
-| `<C-p>` | Preview file |
-| `g.` | Toggle hidden files |
-| `gs` | Change sort |
+| Key             | Action          |
+| --------------- | --------------- |
+| `<leader><tab><tab>` | New tab     |
+| `<leader><tab>]` / `<leader><tab>[` | Next / previous tab |
+| `<leader><tab>l` / `<leader><tab>f` | Last / first tab |
+| `<leader><tab>d` | Close tab      |
+| `<leader><tab>o` | Close other tabs |
 
-### Telescope / Snacks Picker
+## 13. UI Toggles
 
-| Key | Action |
-|-----|--------|
-| `<leader>ff` | Find files (root dir) |
-| `<leader>fF` | Find files (cwd) |
-| `<leader>fg` | Find files (git files) |
-| `<leader>fr` | Recent files |
-| `<leader>fR` | Recent files (cwd) |
-| `<leader>fb` | Open buffers |
-| `<leader>fc` | Find config files |
-| `<leader>fp` | Projects |
-| `<leader><space>` | Find files (root dir) |
+All under `<leader>u`. Most show their on/off state via which-key.
 
----
-
-## 10. Buffers & Windows
-
-### Buffers
-
-| Key | Action |
-|-----|--------|
-| `<leader>,` | Switch buffer (picker) |
-| `H` / `[b` | Previous buffer |
-| `L` / `]b` | Next buffer |
-| `<leader>bd` | Delete buffer |
-| `<leader>bD` | Delete buffer (force) |
-| `<leader>bo` | Delete other buffers |
-| `<leader>bP` | Delete non-pinned buffers |
-| `<leader>bp` | Toggle pin buffer |
-| `<leader>bj` | Pick buffer |
-| `<leader>bl` | Delete buffers to the left |
-| `<leader>br` | Delete buffers to the right |
-
-### Windows
-
-| Key | Action |
-|-----|--------|
-| `<C-h>` | Go to left window |
-| `<C-j>` | Go to lower window |
-| `<C-k>` | Go to upper window |
-| `<C-l>` | Go to right window |
-| `<leader>-` | Split window horizontal |
-| `<leader>\|` | Split window vertical |
-| `<leader>wd` | Delete window |
-| `<leader>wm` | Maximize window toggle |
-| `<C-Up>` | Increase window height |
-| `<C-Down>` | Decrease window height |
-| `<C-Left>` | Decrease window width |
-| `<C-Right>` | Increase window width |
-
-### Tabs
-
-| Key | Action |
-|-----|--------|
-| `<leader><tab>l` | Last tab |
-| `<leader><tab>f` | First tab |
-| `<leader><tab><tab>` | New tab |
-| `<leader><tab>d` | Close tab |
-| `<leader><tab>]` | Next tab |
-| `<leader><tab>[` | Previous tab |
+| Key       | Toggles                              |
+| --------- | ------------------------------------ |
+| `<leader>uf` / `<leader>uF` | Auto-format (global / buffer) |
+| `<leader>us` | Spelling                          |
+| `<leader>uw` | Word wrap                         |
+| `<leader>ul` / `<leader>uL` | Line numbers / relative numbers |
+| `<leader>ud` | Diagnostics                       |
+| `<leader>uc` | Conceal level                     |
+| `<leader>uh` | Inlay hints                       |
+| `<leader>uT` | Treesitter highlight              |
+| `<leader>ub` | Dark/light background             |
+| `<leader>uC` | Pick a colorscheme                |
+| `<leader>ug` | Indent guides                     |
+| `<leader>uS` | Smooth scroll                     |
+| `<leader>ua` | Animations (mini.animate)         |
+| `<leader>uD` | Dim inactive                      |
+| `<leader>uz` | Zen mode                          |
+| `<leader>un` | Dismiss all notifications         |
+| `<leader>uG` | Git signs                         |
+| `<leader>uA` | Tabline                           |
+| `<leader>ui` / `<leader>uI` | Inspect pos / inspect tree (debug) |
+| `<leader>up` | Precognition motion hints (custom) |
+| `<leader>um` | Render-markdown (in markdown files) |
 
 ---
 
-## 11. LSP — Code Intelligence
+# Part III — Finding & Navigating
 
-| Key | Action |
-|-----|--------|
-| `K` | Peek fold preview (or LSP hover if no fold) |
-| `gd` | Go to definition |
-| `gD` | Go to declaration |
-| `gr` | References |
-| `gI` | Go to implementation |
-| `gy` | Go to type definition |
-| `<leader>ca` | Code action |
-| `<leader>cr` | Rename symbol |
-| `<leader>cR` | Rename file (TypeScript) |
-| `<leader>co` | Organize imports (TypeScript) |
-| `<leader>cM` | Add missing imports (TypeScript) |
-| `<leader>cs` | Aerial symbols sidebar |
-| `<leader>cS` | LSP references/definitions (Trouble) |
-| `<C-k>` (insert) | Signature help |
-| `[d` | Previous diagnostic |
-| `]d` | Next diagnostic |
-| `<leader>cd` | Line diagnostics |
-| `<leader>cl` | LSP info |
-| `<leader>cm` | Mason (manage LSP servers) |
+Powered by `snacks.nvim` picker (LazyVim's default), `flash.nvim`, and `oil.nvim`.
 
-### Inlay Hints (TypeScript)
+## 14. Pickers (files, grep, everything)
 
-| Key | Action |
-|-----|--------|
-| `<leader>uh` | Toggle inlay hints |
+### Quick access
 
----
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader><space>` | Find files (root dir)        |
+| `<leader>,` | Buffers                            |
+| `<leader>/` | Grep (root dir)                    |
+| `<leader>:` | Command history                    |
+| `<leader>e` | File explorer (snacks)             |
+| `<leader>E` | File explorer (cwd)                |
 
-## 12. Completions (blink.cmp)
+### Files
 
-| Key | Action |
-|-----|--------|
-| `<C-Space>` | Trigger completion / toggle docs |
-| `<CR>` | Accept completion |
-| `<Tab>` | Next item / snippet jump forward |
-| `<S-Tab>` | Previous item / snippet jump backward |
-| `<C-e>` | Dismiss completion |
-| `<C-b>` | Scroll docs up |
-| `<C-f>` | Scroll docs down |
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>ff` | Find files (root dir)             |
+| `<leader>fF` | Find files (cwd)                  |
+| `<leader>fg` | Find git files                    |
+| `<leader>fr` | Recent files                      |
+| `<leader>fR` | Recent files (cwd)                |
+| `<leader>fb` | Buffers                           |
+| `<leader>fB` | Buffers (all, incl. unlisted)     |
+| `<leader>fc` | Find config file (nvim)           |
+| `<leader>fp` | Projects                          |
+| `<leader>ft` / `<leader>fT` | Terminal (root / cwd) |
+| `<leader>fn` | New file                          |
+| `<leader>fo` | Open Oil (float) — custom         |
 
-**Features enabled:**
-- Ghost text (inline preview)
-- Auto-documentation popup
-- Signature help while typing
-- Auto-brackets after functions
-- Sources: LSP > Path > Snippets > Buffer
+### Inside the picker
 
----
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<C-j>` / `<C-k>` | Next / previous item         |
+| `<CR>`    | Confirm / open                      |
+| `<C-v>` / `<C-s>` | Open in vsplit / split       |
+| `<C-t>`   | Open in new tab                     |
+| `<C-/>` or `?` | Show picker keymaps help       |
+| `<a-t>`   | Send results to Trouble             |
+| `<a-c>`   | Toggle cwd ⇄ root                   |
+| `s` / `<a-s>` | Flash within picker results     |
+| `<Esc>`   | Close picker                        |
 
-## 13. Formatting & Linting
+## 15. Search Namespace `<leader>s`
 
-| Key | Action |
-|-----|--------|
-| `<leader>cf` | Format document |
-| `<leader>cF` | Format injected languages |
-| `<leader>ci` | Toggle format on save |
+| Key       | Searches                            |
+| --------- | ----------------------------------- |
+| `<leader>sg` | Grep (root dir)                   |
+| `<leader>sG` | Grep (cwd)                        |
+| `<leader>sw` | Word/selection (root) — n & v     |
+| `<leader>sW` | Word/selection (cwd) — n & v      |
+| `<leader>sb` | Lines in current buffer           |
+| `<leader>sB` | Grep open buffers                 |
+| `<leader>sr` | Search & replace (grug-far)       |
+| `<leader>sk` | Keymaps                           |
+| `<leader>sh` | Help pages                        |
+| `<leader>sm` | Marks                             |
+| `<leader>sj` | Jumps                             |
+| `<leader>sd` / `<leader>sD` | Diagnostics (all / buffer) |
+| `<leader>s"` | Registers                         |
+| `<leader>s/` | Search history                    |
+| `<leader>sc` / `<leader>sC` | Command history / commands |
+| `<leader>sa` | Autocommands                      |
+| `<leader>si` | Icons                             |
+| `<leader>sH` | Highlight groups                  |
+| `<leader>sM` | Man pages                         |
+| `<leader>sq` | Quickfix list                     |
+| `<leader>sl` | Location list                     |
+| `<leader>sR` | Resume last picker                |
+| `<leader>su` | Undo tree                         |
+| `<leader>st` | Search TODOs (custom → snacks)    |
+| `<leader>sT` | TODO/FIX/FIXME                    |
+| `<leader>ss` | LSP document symbols              |
+| `<leader>sS` | LSP workspace symbols             |
+| `<leader>sn` | Noice messages (group)            |
 
-**Prettier** runs on: ts, tsx, js, jsx, css, html, json, yaml, md, graphql
-**ESLint** auto-fixes on save (enabled)
+## 16. Flash — Jump Anywhere
 
----
+`flash.nvim` labels on-screen targets for instant jumps. **Wins over text-objects on `s S r R`
+in operator-pending mode** (see [§48](#48-key-precedence-notes)).
 
-## 14. Search Across Files
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `s`       | Flash: type 2 chars, jump to label (n/x/o) |
+| `S`       | Flash Treesitter: select expanding nodes |
+| `r`       | Remote Flash (operator-pending) — act on a remote target |
+| `R`       | Treesitter Search (operator/visual) |
+| `<C-s>`   | Toggle Flash while in `/` search    |
 
-| Key | Action |
-|-----|--------|
-| `<leader>/` | Grep (root dir) |
-| `<leader>sg` | Grep (root dir) |
-| `<leader>sG` | Grep (cwd) |
-| `<leader>sw` | Search word under cursor (root) |
-| `<leader>sW` | Search word under cursor (cwd) |
-| `<leader>sb` | Buffer lines search |
-| `<leader>sB` | Grep open buffers |
-| `<leader>sr` | Search and Replace (Spectre) |
-| `<leader>ss` | Goto Symbol |
-| `<leader>sS` | Goto Symbol (Workspace) |
-| `<leader>sd` | Diagnostics |
-| `<leader>sD` | Buffer diagnostics |
-| `<leader>sh` | Help pages |
-| `<leader>sk` | Keymaps |
-| `<leader>sm` | Marks |
-| `<leader>s"` | Registers |
-| `<leader>sc` | Command history |
-| `<leader>sa` | Autocmds |
-| `<leader>si` | Icons picker |
-| `<leader>st` | Search TODOs |
+**Recipe:** `dr{label}{textobj}` deletes a text object at a far location without moving there.
 
----
+## 17. Oil — File Explorer
 
-## 15. Git
+`oil.nvim` edits the filesystem like a buffer. Custom keymaps (`use_default_keymaps=false`).
 
-### Gitsigns (Hunks)
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `-`       | Open parent directory in Oil        |
+| `<leader>fo` | Open Oil in a floating window     |
 
-| Key | Action |
-|-----|--------|
-| `]h` | Next hunk |
-| `[h` | Previous hunk |
-| `<leader>ghs` | Stage hunk |
-| `<leader>ghr` | Reset hunk |
-| `<leader>ghp` | Preview hunk |
-| `<leader>ghb` | Blame line (full) |
-| `<leader>ghd` | Diff this |
-| `<leader>ub` | Toggle inline blame |
+**Inside an Oil buffer:**
 
-### Neogit & Git Tools
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<CR>`    | Open file / enter directory         |
+| `<C-v>` / `<C-s>` | Open in vertical / horizontal split |
+| `<C-t>`   | Open in new tab                     |
+| `<C-p>`   | Preview file                        |
+| `-`       | Go to parent directory              |
+| `_`       | Open current working directory      |
+| `` ` ``   | `cd` to this directory              |
+| `~`       | `tcd` (tab-local cd) here           |
+| `gs`      | Change sort order                   |
+| `gx`      | Open file with external program     |
+| `g.`      | Toggle hidden files                 |
+| `g\`      | Toggle trash view                   |
+| `g?`      | Show Oil help                       |
+| `q`       | Close Oil                           |
 
-| Key | Action |
-|-----|--------|
-| `<leader>gn` | Open Neogit (full git interface) |
-| `<leader>gs` | Git status |
-| `<leader>gd` | Git diff (hunks) |
-| `<leader>gD` | Git diff (origin) |
-| `<leader>gp` | GitHub Pull Requests (open) |
-| `<leader>gP` | GitHub Pull Requests (all) |
-| `<leader>gi` | GitHub Issues (open) |
-| `<leader>gI` | GitHub Issues (all) |
-| `<leader>gb` | Git blame line |
-| `<leader>gB` | Git browse (open in browser) |
-| `<leader>gl` | Git log |
-| `<leader>gL` | Git log (cwd) |
-| `<leader>gf` | Git log (current file) |
+**Edit the filesystem:** rename a line to rename a file; `dd` a line to delete; `p` to copy;
+then `:w` to apply the changes. Create a new file by adding a line with a name.
 
----
+## 18. Symbols & Outline
 
-## 16. Debugging (DAP)
-
-| Key | Action |
-|-----|--------|
-| `<leader>db` | Toggle breakpoint |
-| `<leader>dB` | Breakpoint with condition |
-| `<leader>dc` | Run / Continue |
-| `<leader>dC` | Run to cursor |
-| `<leader>da` | Run with arguments |
-| `<leader>di` | Step into |
-| `<leader>do` | Step out |
-| `<leader>dO` | Step over |
-| `<leader>dp` | Pause |
-| `<leader>dt` | Terminate |
-| `<leader>dr` | Toggle REPL |
-| `<leader>ds` | Session |
-| `<leader>dl` | Run last |
-| `<leader>du` | DAP UI |
-| `<leader>de` | Eval expression |
-| `<leader>dw` | Widgets |
-| `<leader>dj` | Down (stack) |
-| `<leader>dk` | Up (stack) |
-| `<leader>dg` | Go to line (no execute) |
-| `<leader>td` | Debug nearest test |
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>cs` | Symbols outline (aerial)          |
+| `<leader>ss` | Document symbols (picker)         |
+| `<leader>sS` | Workspace symbols (picker)        |
+| `<leader>xs` | Symbols (Trouble) — custom        |
 
 ---
 
-## 17. Testing (Neotest)
+# Part IV — Coding
 
-| Key | Action |
-|-----|--------|
-| `<leader>tt` | Run file tests |
-| `<leader>tT` | Run all test files |
-| `<leader>tr` | Run nearest test |
-| `<leader>tl` | Run last test |
-| `<leader>ts` | Toggle summary panel |
-| `<leader>to` | Show output |
-| `<leader>tO` | Toggle output panel |
-| `<leader>tS` | Stop tests |
-| `<leader>tw` | Toggle watch mode |
-| `<leader>ta` | Attach to test |
-| `<leader>td` | Debug nearest test |
+## 19. LSP — Code Intelligence
 
----
+Active when a language server is attached. Servers configured: `vtsls` (TS/JS), `basedpyright`
++ `ruff` (Python), `cssls`, `html`, `emmet_ls`, `tailwindcss`, `jsonls`, `yamlls`, `dockerls`,
+`dartls` (via flutter-tools), `lua_ls`.
 
-## 18. Flutter / Dart
+### Navigation
 
-All Flutter keymaps are under `<leader>F`.
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `gd`      | Go to definition                    |
+| `gD`      | Go to declaration                   |
+| `gr`      | References                          |
+| `gI`      | Go to implementation                |
+| `gy`      | Go to type definition               |
+| `K`       | Hover documentation (or peek fold — custom) |
+| `gK`      | Signature help                      |
+| `<C-k>`   | Signature help (insert mode)        |
+| `]]` / `[[` | Next / prev reference             |
+| `<a-n>` / `<a-p>` | Next / prev reference (alt)   |
+| `gai` / `gao` | Incoming / outgoing calls         |
 
-### Run & Reload
+### Actions
 
-| Key | Action |
-|-----|--------|
-| `<leader>Fr` | Flutter Run (start app) |
-| `<leader>Fq` | Flutter Quit (stop app) |
-| `<leader>FR` | Flutter Restart (full restart) |
-| `<leader>Fh` | Flutter Hot Reload (apply changes) |
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>ca` | Code action (n/v)                 |
+| `<leader>cr` | Rename symbol                     |
+| `<leader>cR` | Rename file (+ update imports)    |
+| `<leader>cA` | Source action                     |
+| `<leader>cc` | Run codelens                      |
+| `<leader>cC` | Refresh codelens                  |
+| `<leader>cd` | Line diagnostics                  |
+| `<leader>cl` | LSP info (attached servers)       |
+| `<leader>cm` | Mason (install LSPs/tools)        |
 
-### Devices & Emulators
+## 20. Completion (blink.cmp)
 
-| Key | Action |
-|-----|--------|
-| `<leader>Fd` | Flutter Devices (pick target device) |
-| `<leader>Fe` | Flutter Emulators (launch emulator) |
+Sources, in priority order: **LSP** > **Path** > **Snippets** > **Buffer**. Auto-brackets on
+function completion, ghost text preview, signature help, auto-show docs.
 
-### DevTools & Debugging
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<C-space>` | Show menu / toggle documentation  |
+| `<CR>`    | Accept selected (or fallback)       |
+| `<Tab>`   | Next item / jump snippet forward    |
+| `<S-Tab>` | Previous item / jump snippet back   |
+| `<C-e>`   | Hide menu                           |
+| `<C-b>` / `<C-f>` | Scroll docs up / down         |
+| `<C-n>` / `<C-p>` | Next / previous (also works)  |
 
-| Key | Action |
-|-----|--------|
-| `<leader>Ft` | Open Flutter DevTools (browser) |
-| `<leader>FT` | Activate Flutter DevTools |
-| `<leader>Fc` | Copy Profiler URL |
-| `<leader>Fl` | Clear Flutter Log |
-| `<leader>Fo` | Toggle Widget Outline |
+**Tip:** snippets come from `friendly-snippets` + `awesome-flutter-snippets`. Type a trigger
+and `<Tab>` to expand, `<Tab>`/`<S-Tab>` to hop placeholders.
 
-### Pub Dependencies
+## 21. Diagnostics & Trouble
 
-| Key | Action |
-|-----|--------|
-| `<leader>Fp` | Pub Get (install deps) |
-| `<leader>FP` | Pub Upgrade (upgrade deps) |
-| `<leader>Fa` | Add Pub Package (in pubspec.yaml) |
-| `<leader>FA` | Add Pub Dev Package (in pubspec.yaml) |
+### Navigate diagnostics
 
-### Flutter Commands (`:` command mode)
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `]d` / `[d` | Next / prev diagnostic (any)      |
+| `]e` / `[e` | Next / prev error                 |
+| `]w` / `[w` | Next / prev warning               |
+| `<leader>cd` | Line diagnostics popup            |
+| `<leader>sd` / `<leader>sD` | Diagnostics picker (all / buffer) |
 
-| Command | Action |
-|---------|--------|
-| `:FlutterRun` | Start Flutter app |
-| `:FlutterReload` | Hot reload |
-| `:FlutterRestart` | Full restart |
-| `:FlutterQuit` | Stop app |
-| `:FlutterDevices` | List connected devices |
-| `:FlutterEmulators` | List/launch emulators |
-| `:FlutterDevTools` | Open DevTools |
-| `:FlutterOutlineToggle` | Widget tree outline |
-| `:FlutterPubGet` | Run pub get |
-| `:FlutterPubUpgrade` | Run pub upgrade |
-| `:FlutterLogClear` | Clear dev log |
+### Trouble (custom keymaps)
 
-### Flutter Workflow Tips
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>xx` | Diagnostics (Trouble)             |
+| `<leader>xX` | Buffer diagnostics (Trouble)      |
+| `<leader>xs` | Symbols (Trouble)                 |
+| `<leader>xl` | LSP defs/refs/... (Trouble, right) |
+| `<leader>xL` | Location list (Trouble)           |
+| `<leader>xq` | Quickfix (Trouble)                |
+| `<leader>xt` | TODOs (Trouble)                   |
+| `[q` / `]q` | Previous / next quickfix or Trouble item |
 
-1. Open a Flutter project (with `pubspec.yaml`) in nvim
-2. `<leader>Fd` to pick your device (or `<leader>Fe` for emulator)
-3. `<leader>Fr` to run the app
-4. Edit code, then `<leader>Fh` for hot reload (instant)
-5. `<leader>FR` for full restart (when hot reload isn't enough)
-6. `<leader>Ft` to open DevTools for inspector/profiler
-7. Use standard LSP keymaps (`gd`, `K`, `<leader>ca`, etc.) for Dart code intelligence
-8. `<leader>cf` to format with `dart format`
-9. Standard test keymaps (`<leader>tr`, `<leader>tt`) work with Dart tests via neotest-dart
-10. Standard DAP keymaps (`<leader>db`, `<leader>dc`) work for Flutter debugging
+**Quickfix preview:** `nvim-bqf` adds a preview window and fuzzy filtering inside the
+quickfix list automatically (no keymap needed; open with `<leader>xq` or `:copen`).
 
----
+## 22. Formatting & Linting
 
-## 19. Python
+Formatting via `conform.nvim`; linting via `nvim-lint` (+ ESLint LSP).
 
-### LSP (basedpyright + Ruff)
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>cf` | Format buffer / selection         |
+| `<leader>uf` / `<leader>uF` | Toggle auto-format (global / buffer) |
 
-Standard LSP keymaps work for Python — `gd`, `K`, `gr`, `<leader>ca`, etc.
+**Formatters by filetype:** Prettier for TS/JS/JSX/TSX/CSS/HTML/JSON/YAML/Markdown/GraphQL;
+Ruff (`ruff_format` + `ruff_organize_imports`) for Python.
 
-| Key | Action |
-|-----|--------|
-| `<leader>co` | Organize imports (Ruff) |
-| `<leader>cv` | Select virtual environment |
-| `<leader>cf` | Format with Ruff |
-| `<leader>ca` | Code actions (auto-fix lint issues) |
-| `K` | Hover docs (basedpyright) |
-| `gd` | Go to definition |
-| `gr` | Find references |
-| `<leader>cr` | Rename symbol |
-| `<leader>uh` | Toggle inlay hints (type annotations) |
+**Format-on-save is ON** by default (toggle with `<leader>uf`). ESLint auto-fixes on save
+(`lazyvim_eslint_auto_format = true`). Trailing whitespace is stripped on every save.
 
-### Debugging (DAP + debugpy)
+## 23. Refactoring
 
-| Key | Action |
-|-----|--------|
-| `<leader>dPt` | Debug test method |
-| `<leader>dPc` | Debug test class |
-| `<leader>db` | Toggle breakpoint |
-| `<leader>dc` | Run / Continue |
-| `<leader>di` | Step into |
-| `<leader>do` | Step out |
-| `<leader>dO` | Step over |
+Custom keymaps via `refactoring.nvim` under `<leader>r`. Visual-mode extracts operate on the
+current selection.
 
-### Testing (neotest-python)
+| Key       | Mode | Action                          |
+| --------- | ---- | ------------------------------- |
+| `<leader>re` | x  | Extract function                |
+| `<leader>rf` | x  | Extract function to file        |
+| `<leader>rv` | x  | Extract variable                |
+| `<leader>rI` | n  | Inline function                 |
+| `<leader>ri` | n/x | Inline variable                |
+| `<leader>rb` | n  | Extract block                   |
+| `<leader>rB` | n  | Extract block to file           |
+| `<leader>rs` | n  | Select refactor (menu)          |
+| `<leader>rp` | n  | Insert debug print (statement)  |
+| `<leader>rP` | n/x | Insert debug print of variable |
+| `<leader>rc` | n  | Clean up all debug prints       |
 
-| Key | Action |
-|-----|--------|
-| `<leader>tr` | Run nearest test |
-| `<leader>tt` | Run file tests |
-| `<leader>tT` | Run all tests |
-| `<leader>ts` | Toggle test summary |
-| `<leader>td` | Debug nearest test |
+## 24. Extra Text Objects & Surround
 
-### Virtual Environments
+### mini.ai text objects
 
-| Key / Command | Action |
-|---------------|--------|
-| `<leader>cv` | Open venv selector picker |
-| `:VenvSelect` | Select virtual environment |
+Use with any operator (`d c y v`). Provides next/last variants and treesitter-aware objects.
 
-The venv selector auto-detects `.venv`, `venv`, conda, poetry, and pyenv environments.
+| Object | `i`/`a` | Selects                              |
+| ------ | ------- | ------------------------------------ |
+| `f`    | `if` `af` | Function (treesitter)              |
+| `c`    | `ic` `ac` | Class (treesitter)                 |
+| `o`    | `io` `ao` | Block / conditional / loop         |
+| `t`    | `it` `at` | HTML/JSX tag                       |
+| `a`    | `ia` `aa` | Function argument                  |
+| `b`    | `ib` `ab` | Any bracket `() [] {}`             |
+| `q`    | `iq` `aq` | Any quote `" ' \``                 |
+| `d`    | `id` `ad` | Digits                             |
+| `e`    | `ie` `ae` | Word with case (camelCase part)    |
+| `u`    | `iu` `au` | Function call (usage)              |
+| `g`    | `ig` `ag` | Whole buffer                       |
+| `n`/`l` | —      | `an`/`in` = **next** object; `al`/`il` = **last** object |
 
-### Python Workflow Tips
+### nvim-various-textobjs (active set)
 
-1. Open a Python project (with `pyproject.toml` or `requirements.txt`)
-2. `<leader>cv` to select virtualenv (auto-detected)
-3. LSP starts automatically — basedpyright for types, Ruff for linting
-4. `<leader>cf` to format (Ruff formats + organizes imports)
-5. `<leader>ca` on a lint warning to auto-fix
-6. `<leader>tr` to run the nearest pytest
-7. `<leader>db` to set breakpoint, `<leader>dc` to debug
-8. `<leader>dPt` to debug a specific test method
+These are the unique objects kept after deduping against mini.ai (verified live). Use with an
+operator, e.g. `civ` = change inner value, `yaS` = yank a subword.
 
-### Ruff Lint Rules Enabled
+| Object | Keys      | Selects                              |
+| ------ | --------- | ------------------------------------ |
+| Value  | `iv` `av` | Right-hand side of `key: value` / `x = y` |
+| Key    | `ik` `ak` | Left-hand side (key/identifier)      |
+| Subword | `iS` `aS` | camelCase / snake_case segment      |
+| Indent | `ii` `ai` `aI` | Lines at same indent (scope)   |
+| Chain  | `im` `am` | Method-chain member (`.foo()`)       |
+| URL    | `L`       | Next URL on screen                   |
+| Diagnostic | `!`   | Nearest diagnostic range             |
+| To closing bracket | `C` | Up to next `)`/`]`/`}`          |
+| To quote | `Q`     | Up to next quotation mark            |
+| Rest of paragraph | `r` | Cursor to end of paragraph        |
+| Rest of indent | `R` | Cursor to end of indent block      |
+| Entire buffer | `gG` | Whole file                          |
+| Near EoL | `n`     | To last non-whitespace on line (operator/visual) |
+| Column | `\|`     | Vertical column down                 |
 
-- `E` — pycodestyle errors
-- `F` — pyflakes
-- `W` — pycodestyle warnings
-- `I` — isort (import sorting)
-- `N` — pep8-naming
-- `UP` — pyupgrade (modernize syntax)
-- `B` — flake8-bugbear (common bugs)
-- `SIM` — flake8-simplify
-- `RUF` — Ruff-specific rules
+**Disabled** (so mini.ai owns them): `ao io aq iq a, i, ag ig`.
 
----
+### mini.surround (custom mappings)
 
-## 20. Diagnostics & Trouble
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `gsa`     | Add surrounding (visual or `gsa{motion}{char}`) |
+| `gsd`     | Delete surrounding                  |
+| `gsr`     | Replace surrounding                 |
+| `gsf` / `gsF` | Find surrounding right / left   |
+| `gsh`     | Highlight surrounding               |
+| `gsn`     | Update `n_lines` search range       |
 
-| Key | Action |
-|-----|--------|
-| `<leader>xx` | Diagnostics (Trouble) |
-| `<leader>xX` | Buffer diagnostics (Trouble) |
-| `<leader>xs` | Symbols (Trouble) |
-| `<leader>xl` | LSP references/definitions (Trouble) |
-| `<leader>xL` | Location list (Trouble) |
-| `<leader>xq` | Quickfix list (Trouble) |
-| `<leader>xt` | TODOs (Trouble) |
-| `<leader>st` | Search TODOs (Telescope) |
-| `[q` | Previous quickfix item |
-| `]q` | Next quickfix item |
-| `[d` | Previous diagnostic |
-| `]d` | Next diagnostic |
-| `[t` | Previous todo comment |
-| `]t` | Next todo comment |
+**Examples:** `gsaiw"` wraps a word in quotes · `gsd"` removes quotes · `gsr"'` changes `"`→`'`.
 
----
+## 25. Treesitter Selection & Motions
 
-## 21. Flash — Jump Anywhere
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<C-space>` | Start/expand treesitter incremental selection |
+| `<BS>`    | Shrink incremental selection        |
+| `]f` / `[f` | Next / prev function start        |
+| `]F` / `[F` | Next / prev function end          |
+| `]c` / `[c` | Next / prev class start           |
+| `]C` / `[C` | Next / prev class end             |
+| `]a` / `[a` | Next / prev parameter start       |
+| `]A` / `[A` | Next / prev parameter end         |
 
-| Key | Action |
-|-----|--------|
-| `s` | Flash (jump to any visible text) |
-| `S` | Flash Treesitter (select by syntax node) |
-| `r` (operator-pending) | Remote Flash (do action at distant location) |
+## 26. Multi-Cursor
 
-**How to use Flash:**
-1. Press `s`
-2. Type 1-2 characters you want to jump to
-3. Press the highlighted label letter
+Custom `multicursor.nvim` mappings.
 
----
+| Key       | Mode | Action                          |
+| --------- | ---- | ------------------------------- |
+| `<leader>m` | n/v | Add cursor on word under cursor / selection |
+| `<leader>M` | n/v | Add cursors to all matches      |
+| `<C-Down>` | n/v | Add cursor on line below         |
+| `<C-Up>`   | n/v | Add cursor on line above         |
+| `<C-LeftMouse>` | n | Add/remove cursor with mouse   |
+| `<Esc>`    | n   | Clear cursors (or re-enable / normal Esc) |
 
-## 22. Terminal
+**Workflow:** `<leader>m` repeatedly to grab each next match, then edit with any normal/insert
+command — all cursors act together. `<Esc>` to collapse back to one cursor.
 
-| Key | Action |
-|-----|--------|
-| `<leader>ft` | Terminal (root dir) |
-| `<leader>fT` | Terminal (cwd) |
-| `<C-/>` | Toggle terminal |
-| `<C-_>` | Toggle terminal (alt) |
-| `<Esc><Esc>` | Exit terminal mode |
+## 27. Code Folding
 
----
+`nvim-ufo` with LSP + treesitter providers (kept over native folding for the peek UX).
 
-## 23. Misc & UI
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `za`      | Toggle fold under cursor            |
+| `zR`      | Open all folds                      |
+| `zM`      | Close all folds                     |
+| `zr`      | Open folds one level (except kinds) |
+| `zm`      | Close folds one level               |
+| `zo` / `zc` | Open / close fold                 |
+| `K`       | **Peek** folded lines under cursor; if not folded, LSP hover (custom) |
 
-### Toggles
+Folded lines show a `···  N lines` summary. `foldcolumn` shows fold markers in the gutter.
 
-| Key | Action |
-|-----|--------|
-| `<leader>uf` | Toggle format on save |
-| `<leader>us` | Toggle spelling |
-| `<leader>uw` | Toggle word wrap |
-| `<leader>ul` | Toggle line numbers |
-| `<leader>uL` | Toggle relative line numbers |
-| `<leader>ud` | Toggle diagnostics |
-| `<leader>uc` | Toggle conceal |
-| `<leader>uh` | Toggle inlay hints |
-| `<leader>uT` | Toggle treesitter highlight |
-| `<leader>ub` | Toggle blame line |
-| `<leader>uC` | Colorscheme picker |
-| `<leader>un` | Dismiss all notifications |
+## 28. Comments & Auto-tags
 
-### Notifications
+Native Neovim commenting, enhanced by `ts-comments.nvim` (correct comment strings in embedded
+languages like JSX). `nvim-ts-autotag` closes/renames HTML/JSX tags automatically.
 
-| Key | Action |
-|-----|--------|
-| `<leader>n` | Notification history |
-| `<leader>un` | Dismiss all notifications |
-
-### Sessions
-
-| Key | Action |
-|-----|--------|
-| `<leader>ql` | Restore last session |
-| `<leader>qs` | Restore session |
-| `<leader>qS` | Select session |
-| `<leader>qd` | Don't save current session |
-
-### Edgy (Window Layouts)
-
-| Key | Action |
-|-----|--------|
-| `<leader>ue` | Toggle Edgy panels |
-| `<leader>uE` | Edgy select window |
-
-### Package Info (in package.json)
-
-| Key | Action |
-|-----|--------|
-| `<leader>cps` | Show package versions |
-| `<leader>cpu` | Update package |
-| `<leader>cpd` | Delete package |
-| `<leader>cpi` | Install package |
-| `<leader>cpc` | Change package version |
-
-### Other
-
-| Key | Action |
-|-----|--------|
-| `<leader>l` | Open Lazy (plugin manager) |
-| `<leader>:` | Command history |
-| `<leader>.` | Toggle scratch buffer |
-| `<leader>S` | Select scratch buffer |
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `gcc`     | Toggle line comment                 |
+| `gbc`     | Toggle block comment                |
+| `gc{motion}` | Comment over a motion            |
+| `gc` (visual) | Toggle comment on selection     |
+| `gco` / `gcO` | New commented line below / above |
 
 ---
 
-## 24. Code Folding (nvim-ufo)
+# Part V — Languages
 
-| Key | Action |
-|-----|--------|
-| `zR` | Open all folds |
-| `zM` | Close all folds |
-| `zr` | Open folds except kinds |
-| `zm` | Close folds with level |
-| `za` | Toggle fold under cursor |
-| `zo` | Open fold under cursor |
-| `zc` | Close fold under cursor |
-| `K` | Peek fold preview (or LSP hover if no fold) |
+## 29. TypeScript / JavaScript / React
 
-**Fold providers:** LSP-based folding for TypeScript, JavaScript, Python, Lua, Dart, JSON, YAML, HTML, CSS. Treesitter fallback for other filetypes.
+LSP: `vtsls` (with inlay hints, auto-imports on file move, completeFunctionCalls). Tailwind via
+`tailwindcss` LSP + inline color swatches (`nvim-colorizer`). Cryptic TS errors are rewritten
+into plain English by `ts-error-translator.nvim`.
 
----
+### Code actions (TS/JS specific)
 
-## 25. Obsidian Notes
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>co` | Organize imports                  |
+| `<leader>cM` | Add missing imports               |
+| `<leader>cu` | Remove unused imports             |
+| `<leader>cD` | Source actions (menu)             |
+| `<leader>cr` | Rename symbol                     |
+| `<leader>cR` | Rename file + update imports      |
+| `<leader>cf` | Format (Prettier)                 |
 
-All Obsidian keymaps are under `<leader>o`. Active in markdown files within the vault.
+### package.json (package-info, custom)
 
-| Key | Action |
-|-----|--------|
-| `<leader>on` | New note |
-| `<leader>od` | Today's daily note |
-| `<leader>os` | Search notes |
-| `<leader>of` | Follow link under cursor |
-| `<leader>ob` | Backlinks for current note |
-| `<leader>ot` | Search by tags |
-| `<leader>ol` | List links in current note |
-| `<leader>oq` | Quick switch between notes |
-| `<leader>op` | Paste image |
-| `<leader>or` | Rename note |
+Open a `package.json` to get inline latest-version virtual text, then:
 
-### Obsidian Commands (`:` command mode)
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>cps` | Show package versions            |
+| `<leader>cpu` | Update package on current line    |
+| `<leader>cpi` | Install a new package             |
+| `<leader>cpd` | Delete package on current line    |
+| `<leader>cpc` | Change package version            |
 
-| Command | Action |
-|---------|--------|
-| `:ObsidianNew` | Create a new note |
-| `:ObsidianToday` | Open/create today's daily note |
-| `:ObsidianYesterday` | Open yesterday's daily note |
-| `:ObsidianSearch` | Search notes by content |
-| `:ObsidianQuickSwitch` | Quick switch between notes |
-| `:ObsidianFollowLink` | Follow wiki link under cursor |
-| `:ObsidianBacklinks` | Show backlinks to current note |
-| `:ObsidianTags` | Search by tags |
-| `:ObsidianLinks` | List all links in current note |
-| `:ObsidianPasteImg` | Paste image from clipboard |
-| `:ObsidianRename` | Rename note and update references |
+**Tailwind:** class names autocomplete via the LSP; colors render inline. **Auto-tag:** typing
+`<div>` auto-inserts `</div>`; renaming one tag renames its pair.
 
-### Obsidian Workflow Tips
+## 30. Python
 
-1. `<leader>on` to create a new note
-2. Use `[[wiki links]]` to link between notes
-3. `<leader>of` to follow a link, `<C-o>` to jump back
-4. `<leader>od` for daily note journaling
-5. `<leader>os` to search across all vault notes
-6. `<leader>ob` to see what links to the current note
+LSP: `basedpyright` (type checking, inlay hints) + `ruff` (lint + format). Test via
+`neotest-python`; debug via `nvim-dap-python` (`debugpy`).
 
-**Vault location:** `~/Developer/wizeline/wizeline-vault`
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>cv` | Select virtual environment (venv-selector) |
+| `<leader>cf` | Format (Ruff)                     |
+| `<leader>co` | Organize imports (Ruff)           |
+| `<leader>dPt` | Debug nearest method (dap-python) |
+| `<leader>dPc` | Debug class (dap-python)          |
 
----
+**venv-selector** auto-detects `.venv`, poetry, conda, and `uv` environments. After selecting,
+the LSP and DAP both use that interpreter. Type checking mode is `standard`,
+diagnostics scoped to open files for speed.
 
-## 26. Vim Power Combos
+## 31. Flutter / Dart
 
-Patterns that make you fast once they become muscle memory.
+`flutter-tools.nvim` manages the Dart LSP, hot reload, devices, and DevTools. All custom under
+`<leader>F`. Closing tags and widget guides are shown inline.
 
-### Editing Combos
+### Run & reload
 
-| Combo | Action |
-|-------|--------|
-| `ciw` | Change word under cursor |
-| `ci"` | Change string contents |
-| `cit` | Change JSX/HTML tag content |
-| `dit` | Delete JSX/HTML tag content |
-| `gsd>` | Delete surrounding tag |
-| `gsaiw"` | Surround word with `"` |
-| `gsr"'` | Change surrounding `"` to `'` |
-| `gsd"` | Delete surrounding `"` |
-| `da{` | Delete `{ }` block including braces |
-| `yi(` | Yank function arguments |
-| `va{V` | Select entire code block (lines) |
-| `ggVG` | Select entire file |
-| `gg"+yG` | Copy entire file to clipboard |
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>Fr` | Flutter run                       |
+| `<leader>Fh` | Hot reload                        |
+| `<leader>FR` | Hot restart                       |
+| `<leader>Fq` | Quit running app                  |
+| `<leader>Fl` | Clear log                         |
 
-### Speed Patterns
+### Devices & DevTools
 
-| Pattern | How |
-|---------|-----|
-| Delete a function | `V%d` (on opening brace line) |
-| Duplicate a line | `yyp` |
-| Move line down | `ddp` |
-| Move line up | `ddkP` |
-| Swap two characters | `xp` |
-| Swap two words | `dawwP` |
-| Delete until `)` | `dt)` |
-| Change function args | `ci(` |
-| Select and replace word | `ciw` type new, then `n.n.` to repeat |
-| Comment a line | `gcc` |
-| Comment a block | `gc` in visual mode |
-| Sort lines | (visual select) `:sort` |
-| Remove duplicate lines | (visual select) `:sort u` |
-| Replace in selection | (visual select) `:s/old/new/g` |
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>Fd` | Pick device                       |
+| `<leader>Fe` | Pick emulator                     |
+| `<leader>Ft` | Open DevTools                     |
+| `<leader>FT` | Activate DevTools                 |
+| `<leader>Fc` | Copy profiler URL                 |
+| `<leader>Fo` | Toggle widget outline             |
 
-### The Dot Formula (Fastest Refactoring)
+### Pub / dependencies
 
-1. `/searchterm` — Find what you want to change
-2. `cgn` + replacement + `<Esc>` — Change the match
-3. `.` — Repeat on next match (skip with `n`)
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>Fp` | Pub get                           |
+| `<leader>FP` | Pub upgrade                       |
+| `<leader>Fa` | Add pub package (pubspec-assist)  |
+| `<leader>FA` | Add pub dev package               |
 
-This is faster than search-and-replace for selective changes.
+**Testing/debug:** Dart tests run through Neotest (`<leader>t*`, §36) via `neotest-dart`; the
+debugger runs via DAP (`<leader>d*`, §37).
 
-### Number Manipulation
+## 32. Markdown
 
-| Key | Action |
-|-----|--------|
-| `<C-a>` | Increment number under cursor |
-| `<C-x>` | Decrement number under cursor |
-| `g<C-a>` (visual) | Create incrementing sequence |
+`render-markdown.nvim` renders headings/code/tables inline; `markdown-preview.nvim` opens a
+live browser preview. `conceallevel=2` hides markup characters.
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>cp` | Toggle markdown browser preview   |
+| `<leader>um` | Toggle inline render-markdown     |
 
 ---
 
-> **Tip:** Press `<leader>?` to open which-key and explore all available keymaps interactively.
-> Press `<leader>sk` to search keymaps with Telescope.
+# Part VI — Git
+
+Three layers: `gitsigns` (inline hunks/blame), `neogit` (full Git UI), `diffview` (side-by-side
+diffs), plus snacks git pickers and lazygit.
+
+## 33. Gitsigns — Hunks & Blame
+
+Inline current-line blame is enabled. Custom on-attach maps plus LazyVim defaults.
+
+### Custom (this config)
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `]h` / `[h` | Next / previous hunk              |
+| `<leader>ghp` | Preview hunk                     |
+| `<leader>ghb` | Blame line                       |
+| `<leader>ghs` | Stage hunk                       |
+| `<leader>ghr` | Reset hunk                       |
+| `<leader>ghd` | Diff this file                   |
+
+### LazyVim gitsigns defaults (also available)
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `]H` / `[H` | Last / first hunk                 |
+| `<leader>ghS` | Stage entire buffer              |
+| `<leader>ghu` | Undo stage hunk                  |
+| `<leader>ghR` | Reset entire buffer              |
+| `<leader>ghB` | Blame entire buffer              |
+| `<leader>ghD` | Diff against `~`                 |
+| `ih`      | Hunk text object (operator/visual: `dih`, `vih`) |
+| `<leader>uG` | Toggle git signs                  |
+
+## 34. Neogit & Diffview
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>gn` | Open Neogit (custom)              |
+| `:Neogit` | Open Neogit status                  |
+| `:DiffviewOpen` | Open diff view of changes      |
+| `:DiffviewFileHistory` | History of current file   |
+
+**Inside the Neogit status buffer:**
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<Tab>`   | Expand/collapse section under cursor |
+| `s` / `u` | Stage / unstage item                |
+| `S` / `U` | Stage all unstaged / unstage all    |
+| `x`       | Discard change                      |
+| `c`       | Commit menu (`cc` to commit)        |
+| `p`       | Pull menu                           |
+| `P`       | Push menu                           |
+| `b`       | Branch menu                         |
+| `Z`       | Stash menu                          |
+| `<CR>`    | Open file at cursor                 |
+| `<C-r>`   | Refresh buffer                      |
+| `q`       | Close                               |
+
+**Diffview integration is on** — opening a diff from Neogit uses diffview's side-by-side view.
+
+## 35. Git Pickers & Browse
+
+LazyVim + snacks git commands.
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>gg` | Lazygit (root dir)                |
+| `<leader>gG` | Lazygit (cwd)                     |
+| `<leader>gb` | Git blame line                    |
+| `<leader>gB` | Git browse (open in browser) — n/v |
+| `<leader>gY` | Git browse (copy URL) — n/v       |
+| `<leader>gf` | Current file history              |
+| `<leader>gl` | Git log                           |
+| `<leader>gL` | Git log (cwd)                     |
+| `<leader>gd` | Git diff (hunks picker)           |
+| `<leader>gs` | Git status (picker)               |
+| `<leader>gS` | Git stash (picker)                |
+
+---
+
+# Part VII — Run / Test / Debug / Data
+
+## 36. Testing (Neotest)
+
+Adapters: `neotest-vitest` (JS/TS), `neotest-python`, `neotest-dart`. Under `<leader>t`.
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>tt` | Run all tests in file             |
+| `<leader>tT` | Run all test files                |
+| `<leader>tr` | Run nearest test                  |
+| `<leader>tl` | Run last test                     |
+| `<leader>ts` | Toggle summary panel              |
+| `<leader>to` | Show output of nearest test       |
+| `<leader>tO` | Toggle output panel               |
+| `<leader>tS` | Stop running tests                |
+| `<leader>tw` | Toggle watch mode                 |
+| `<leader>td` | Debug nearest test (via DAP)      |
+
+**Workflow:** `<leader>ts` to open the summary tree, navigate to a test, `r` to run it, `o` to
+read its output. `<leader>tw` re-runs on save.
+
+## 37. Debugging (DAP)
+
+`nvim-dap` core + `nvim-dap-ui` + virtual text. Adapters: `js-debug-adapter` (JS/TS),
+`debugpy` (Python). Under `<leader>d`.
+
+### Breakpoints & flow
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>db` | Toggle breakpoint                 |
+| `<leader>dB` | Conditional breakpoint            |
+| `<leader>dc` | Continue / start                  |
+| `<leader>dC` | Run to cursor                     |
+| `<leader>di` | Step into                         |
+| `<leader>do` | Step out                          |
+| `<leader>dO` | Step over                         |
+| `<leader>dg` | Go to line (no execute)           |
+| `<leader>dj` / `<leader>dk` | Down / up stack frame |
+| `<leader>dP` | Pause                             |
+| `<leader>dl` | Run last                          |
+| `<leader>dt` | Terminate                         |
+| `<leader>da` | Run with args                     |
+
+### Inspect
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>du` | Toggle DAP UI                     |
+| `<leader>de` | Evaluate expression (n/v)         |
+| `<leader>dr` | Toggle REPL                       |
+| `<leader>ds` | Session info                      |
+| `<leader>dw` | Widgets (hover/scopes)            |
+
+### Python-specific
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>dPt` | Debug nearest method              |
+| `<leader>dPc` | Debug class                       |
+
+### Profiler (snacks)
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>dpp` | Toggle profiler                   |
+| `<leader>dph` | Toggle profiler highlights        |
+| `<leader>dps` | Profiler scratch buffer           |
+
+## 38. HTTP Client (kulala)
+
+Send HTTP requests from `.http` files. Under `<leader>R`. Most keys are filetype-`http` only.
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>Rs` | Send request under cursor         |
+| `<leader>Rr` | Replay last request               |
+| `<leader>Ra` | Send all requests in file         |
+| `<leader>Rb` | Open scratchpad                   |
+| `<leader>Re` | Select environment                |
+| `<leader>Ri` | Inspect current request           |
+| `<leader>Rn` / `<leader>Rp` | Jump to next / prev request |
+| `<leader>Rt` | Toggle headers / body view        |
+| `<leader>RS` | Show response stats               |
+| `<leader>Rc` | Copy request as cURL              |
+| `<leader>RC` | Paste from cURL                   |
+| `<leader>Rg` | Download GraphQL schema           |
+| `<leader>Rq` | Close response window             |
+
+**Workflow:** open a `.http` file, write `GET https://api...`, put cursor in the block, press
+`<leader>Rs`. Use `### ` separators between requests; `<leader>Re` switches env files.
+
+## 39. Database (dadbod)
+
+`vim-dadbod` + `vim-dadbod-ui` + completion. Under `<leader>D`.
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>Du` | Toggle DB UI (drawer)             |
+| `<leader>Df` | Find / jump to DB buffer          |
+| `<leader>Dr` | Rename DB buffer                  |
+| `<leader>Da` | Add a DB connection               |
+| `<leader>Dq` | Last query info                   |
+
+**Inside the DBUI drawer:**
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `o` / `<CR>` | Expand/collapse / open            |
+| `S`       | Open in vertical split              |
+| `d`       | Delete buffer or saved query        |
+| `R`       | Redraw                              |
+| `A`       | Add connection                      |
+
+**Workflow:** `<leader>Du` opens the drawer → expand a connection → open a table to auto-fill a
+`SELECT`, or open a query buffer, write SQL, and run with `<leader>S` (dadbod execute). SQL
+completion (tables/columns) fires via `vim-dadbod-completion`.
+
+---
+
+# Part VIII — Misc & Productivity
+
+## 40. Yank Ring (yanky)
+
+`yanky.nvim` records a history of yanks and supports paste-cycling.
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>p` | Open yank history picker          |
+| `y` / `p` / `P` | Yank / paste after / before (ring-aware) |
+| `]y` / `[y` | Cycle forward / back through ring (after paste) |
+| `]p` / `[p` | Paste indented (linewise) below / above |
+| `>p` / `<p` | Paste and indent right / left     |
+| `=p` / `=P` | Paste and re-indent (filter)      |
+| `gp` / `gP` | Paste and leave cursor after text |
+
+**Workflow:** paste with `p`, then immediately `[y` / `]y` to swap in an earlier yank — no need
+to remember register names.
+
+## 41. Sessions
+
+`persistence.nvim` auto-saves a session per project directory.
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>qs` | Restore session for this dir      |
+| `<leader>ql` | Restore last session              |
+| `<leader>qd` | Stop saving the current session   |
+| `<leader>qS` | Select a session                  |
+| `<leader>qq` | Quit all                          |
+
+## 42. Terminal
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<C-/>`   | Toggle terminal (root dir)          |
+| `<C-_>`   | Toggle terminal (alias)             |
+| `<leader>ft` | Terminal (root dir)               |
+| `<leader>fT` | Terminal (cwd)                    |
+| `<C-h/j/k/l>` | Move to other window (from terminal) |
+| `<C-/>` (in term) | Hide terminal                 |
+
+## 43. Notifications & Noice
+
+`noice.nvim` routes the cmdline/messages; `snacks.notifier` shows toasts.
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>n` | Notification history              |
+| `<leader>un` | Dismiss all notifications         |
+| `<leader>snl` | Noice: last message              |
+| `<leader>snh` | Noice: history                   |
+| `<leader>sna` | Noice: all                       |
+| `<leader>snd` | Noice: dismiss all               |
+| `<leader>snt` | Noice: picker                    |
+| `<S-Enter>` (cmdline) | Redirect cmdline to popup   |
+| `<C-f>` / `<C-b>` | Scroll noice/LSP popups       |
+
+## 44. Scratch, Profiler & Toggles
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>.` | Toggle scratch buffer             |
+| `<leader>S` | Select scratch buffer             |
+| `<leader>up` | Toggle precognition motion hints (custom) |
+| `<leader>l` | Lazy plugin manager               |
+| `<leader>cm` | Mason tool installer              |
+| `<localleader>r` | Run current Lua file (in `.lua`) |
+
+---
+
+# Part IX — Reference
+
+## 45. Plugin Catalog
+
+Every installed plugin grouped by purpose. (LazyVim itself plus the imported extras pull in
+many of these; deps like `plenary`, `nui`, `nvim-nio`, `promise-async`, `friendly-snippets`,
+`mason-*`, `SchemaStore` are omitted from day-to-day use but support the rest.)
+
+### Core / framework
+
+| Plugin | Purpose |
+| ------ | ------- |
+| `LazyVim` | Base distro: sane defaults, keymaps, plugin specs |
+| `lazy.nvim` | Plugin manager (`<leader>l`) |
+| `lazydev.nvim` | Lua LSP tuned for Neovim API editing |
+| `which-key.nvim` | Popup showing available keys after a prefix |
+| `snacks.nvim` | Picker, dashboard, notifier, terminal, scratch, git, scroll, indent, zen |
+| `noice.nvim` | Cmdline + messages UI |
+| `mini.icons` / `nvim-web-devicons` | File icons (web-devicons holds custom per-ext colors) |
+
+### Colorscheme / UI
+
+| Plugin | Purpose |
+| ------ | ------- |
+| `kanagawa` | Active theme (`kanagawa-dragon`, forced true-black) |
+| `tokyonight.nvim` / `catppuccin` | Alternate themes (installed, inactive) |
+| `lualine.nvim` | Statusline (dragon-themed) |
+| `bufferline.nvim` | Buffer tabs at top |
+| `incline.nvim` | Floating filename per window |
+| `nvim-colorizer.lua` | Inline color swatches (catgoose fork; CSS/Tailwind) |
+| `colorful-winsep.nvim` | Window separator highlight |
+| `mini.animate` | Scroll/resize/cursor animations |
+| `edgy.nvim` | Manage sidebar/bottom window layout |
+| `precognition.nvim` | Inline motion hints (toggle `<leader>up`) |
+| `render-markdown.nvim` | Inline markdown rendering |
+
+### Editing
+
+| Plugin | Purpose |
+| ------ | ------- |
+| `mini.ai` | Extended text objects (function/class/arg/...) |
+| `mini.pairs` | Auto-close brackets/quotes |
+| `mini.surround` | Add/change/delete surroundings (`gs*`) |
+| `nvim-various-textobjs` | Value/key/subword/url/... text objects |
+| `nvim-treesitter-textobjects` | Function/class/param motions (`]f` `]c` `]a`) |
+| `nvim-ts-autotag` | Auto close/rename HTML/JSX tags |
+| `ts-comments.nvim` | Correct comment strings in embedded langs |
+| `nvim-ufo` | Modern folding with peek (`K`) |
+| `flash.nvim` | 2-char jump motions (`s`, `S`) |
+| `multicursor.nvim` | Multiple cursors (`<leader>m`) |
+| `refactoring.nvim` | Extract/inline/debug-print (`<leader>r`) |
+| `yanky.nvim` | Yank ring + paste cycling |
+| `grug-far.nvim` | Project-wide find & replace (`<leader>sr`) |
+| `nvim-bqf` | Better quickfix with preview |
+| `todo-comments.nvim` | Highlight + search TODO/FIX/HACK |
+| `persistence.nvim` | Per-project session save/restore |
+
+### LSP / completion / languages
+
+| Plugin | Purpose |
+| ------ | ------- |
+| `nvim-lspconfig` | LSP server configs |
+| `mason.nvim` (+ `mason-lspconfig`, `mason-nvim-dap`) | Install LSPs/DAPs/tools |
+| `blink.cmp` | Completion engine |
+| `conform.nvim` | Formatting (Prettier, Ruff) |
+| `nvim-lint` | Linting (ESLint) |
+| `nvim-treesitter` | Syntax/indent/folds via parsers |
+| `ts-error-translator.nvim` | Plain-English TS errors |
+| `package-info.nvim` | package.json version management |
+| `flutter-tools.nvim` | Dart/Flutter LSP, reload, devices |
+| `pubspec-assist.nvim` | Add Dart pub packages |
+| `awesome-flutter-snippets` | Flutter snippets |
+| `venv-selector.nvim` | Python virtualenv picker |
+| `aerial.nvim` | Symbol outline |
+
+### Git
+
+| Plugin | Purpose |
+| ------ | ------- |
+| `gitsigns.nvim` | Inline hunks, blame, stage/reset |
+| `neogit` | Full Git UI (`<leader>gn`) |
+| `diffview.nvim` | Side-by-side diffs & file history |
+
+### Test / debug / data
+
+| Plugin | Purpose |
+| ------ | ------- |
+| `neotest` (+ `-vitest`, `-python`, `-dart`) | Test runner |
+| `nvim-dap` (+ `-ui`, `nvim-dap-virtual-text`, `-python`) | Debugger; virtual-text shows variable values inline |
+| `kulala.nvim` | HTTP/REST client (`<leader>R`) |
+| `vim-dadbod` (+ `-ui`, `-completion`) | Database client (`<leader>D`) |
+
+### File management
+
+| Plugin | Purpose |
+| ------ | ------- |
+| `oil.nvim` | Edit the filesystem as a buffer (`-`) |
+
+## 46. Config Behaviors
+
+Non-keymap behaviors baked into this config.
+
+### Autocommands
+
+| Behavior | Detail |
+| -------- | ------ |
+| Trim trailing whitespace | Stripped from all lines on every `:w` |
+| Auto-reload files | Files changed outside nvim reload on focus/buffer-enter |
+| Yank highlight | Yanked text flashes (IncSearch hl) for 200ms |
+
+### Editor options
+
+| Option | Value / effect |
+| ------ | -------------- |
+| `scrolloff` / `sidescrolloff` | `8` — keep context around cursor |
+| `conceallevel` | `2` — hide markup (markdown/links) |
+| `cursorline` | on — highlight current line |
+| `termguicolors` | on — 24-bit color |
+| `pumblend` / `winblend` | `0` — opaque popups/floats (no transparency) |
+
+**Inert dependency:** `dressing.nvim` is pulled in as a flutter-tools dependency but is
+superseded by `snacks.input`/`snacks.picker` for `vim.ui` prompts; it has no keymaps and can be
+dropped from the flutter spec's `dependencies` if you want to slim the install.
+
+### Formatting / linting
+
+| Behavior | Detail |
+| -------- | ------ |
+| Format on save | On (conform). Toggle with `<leader>uf` / `<leader>uF` |
+| ESLint auto-fix on save | On (`lazyvim_eslint_auto_format = true`) |
+| Python LSP | `basedpyright` + `ruff` (set via `lazyvim_python_lsp`) |
+
+### Appearance
+
+| Item | Detail |
+| ---- | ------ |
+| Theme | `kanagawa-dragon`, background forced to true black `#000000` |
+| Dashboard | Sober `JTNOVELLIS` ANSI-shadow wordmark (snacks dashboard) |
+| Statusline/bufferline | Recolored to the muted dragon palette |
+
+## 47. Workflow Walkthroughs
+
+### Debug a TypeScript / Vitest test
+1. Open the test file. `<leader>tt` runs the file; `<leader>tr` runs the nearest test.
+2. For a failing test, set a breakpoint on a line with `<leader>db`.
+3. `<leader>td` debugs the nearest test (launches `js-debug-adapter`).
+4. `<leader>du` opens the DAP UI. Step with `<leader>dO` (over) / `<leader>di` (into).
+5. Inspect a variable: select it and `<leader>de`. Stop with `<leader>dt`.
+
+### Debug Python
+1. Select the interpreter once with `<leader>cv` (venv-selector).
+2. `<leader>db` to set breakpoints. `<leader>dPt` debugs the nearest method, `<leader>dPc` a class.
+3. Use the same step/inspect keys as above.
+
+### Git review loop
+1. `]h` / `[h` to walk hunks; `<leader>ghp` previews, `<leader>ghs` stages, `<leader>ghr` resets.
+2. `<leader>gn` opens Neogit for a full view; stage with `s`, commit with `cc`.
+3. For a thorough diff, `:DiffviewOpen`; browse file history with `<leader>gf`.
+4. Quick terminal Git: `<leader>gg` (lazygit).
+
+### Flutter hot-reload dev loop
+1. `<leader>Fd` pick a device (or `<leader>Fe` an emulator).
+2. `<leader>Fr` to run. Edit code, save → `<leader>Fh` hot reload (or `<leader>FR` restart).
+3. `<leader>Ft` opens DevTools; `<leader>Fo` toggles the widget outline.
+
+### HTTP request with kulala
+1. Create `requests.http`. Write `GET https://api.example.com/users` (blank line, then headers/body).
+2. Cursor in the block → `<leader>Rs` to send. `<leader>Rt` toggles header/body view.
+3. Separate multiple requests with `###`. Switch env with `<leader>Re`.
+
+### Database query with dadbod
+1. `<leader>Du` opens the drawer; `<leader>Da` to add a connection URL.
+2. Expand the connection → open a table (auto `SELECT`) or a new query buffer.
+3. Write SQL (completion via dadbod-completion) → `<leader>S` to execute.
+
+### Refactor + rename flow
+1. Visually select an expression → `<leader>rv` extract variable, or `<leader>re` extract function.
+2. Rename a symbol everywhere with `<leader>cr`; rename the file (updating imports) with `<leader>cR`.
+3. For TS, clean imports with `<leader>co` / `<leader>cu`.
+
+## 48. Key Precedence Notes
+
+Some keys are claimed by multiple plugins. These are the **verified winners** (probed live),
+so you know what actually fires:
+
+| Key | Normal | Operator-pending (`d`/`y`/`c`) | Visual |
+| --- | ------ | ------------------------------ | ------ |
+| `s` | Flash jump | Flash | Flash |
+| `S` | Flash Treesitter | Flash Treesitter | Flash Treesitter |
+| `r` | replace char (builtin) | **Remote Flash** | `restOfParagraph` text obj |
+| `R` | Replace mode (builtin) | **Treesitter Search** | Treesitter Search |
+| `n` | next search match | `nearEoL` text obj | `nearEoL` text obj |
+| `an`/`in` | — | mini.ai **next** object | mini.ai next object |
+
+Notes:
+- Because `s`/`S` are Flash, use `cl` for the old "substitute char" and `cc` for "substitute line".
+- In normal mode `n`/`N` still cycle search matches as usual; the text-object meaning of `n`
+  only applies after an operator or in visual mode.
+- The various-textobjs keys `ao io aq iq a, i, ag ig` are intentionally **disabled** so mini.ai
+  owns brackets/quotes/argument and the `g` buffer object.
+
+## 49. Vim Power Combos
+
+High-leverage combinations worth memorizing.
+
+| Combo     | Effect                                          |
+| --------- | ----------------------------------------------- |
+| `ciw`     | Change inner word                               |
+| `ci"` / `ci(` / `cit` | Change inside quotes / parens / tag |
+| `civ` / `cak` | Change a config value / key (various-textobjs) |
+| `daf` / `yif` | Delete a function / yank its body (mini.ai) |
+| `vaf` `=` | Select function and re-indent it                |
+| `dap`     | Delete a paragraph                              |
+| `gsaiw"`  | Surround word in quotes                         |
+| `gsd"`    | Delete surrounding quotes                       |
+| `dr{label}iw` | Flash-remote delete a word elsewhere, stay put |
+| `cs` then `<C-space>` | Expand treesitter selection then act |
+| `<leader>m` ×N → `c` | Multi-cursor change all matches    |
+| `:%s/\<old\>/new/g` | Replace whole-word across file        |
+| `qa ... q` then `@a` / `99@a` | Record macro, replay N times  |
+| `gv`      | Reselect last visual block                      |
+| `>p`      | Paste a block and shift it right                |
+| `]h` `<leader>ghs` | Jump to next hunk and stage it         |
+| `<C-o>` / `<C-i>` | Walk back/forward through jump history   |
+
+---
+
+*Generated for this config. Discover anything not listed with `<leader>sk` (search keymaps) or
+`<leader>?` (which-key). Re-run after config changes to keep this manual in sync.*

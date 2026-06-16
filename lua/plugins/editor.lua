@@ -72,7 +72,7 @@ return {
     dependencies = { "nvim-lua/plenary.nvim" },
     event = "BufReadPost",
     keys = {
-      { "<leader>st", "<cmd>TodoTelescope<cr>", desc = "Search TODOs" },
+      { "<leader>st", function() Snacks.picker.todo_comments() end, desc = "Search TODOs" },
       { "<leader>xt", "<cmd>Trouble todo toggle<cr>", desc = "TODOs (Trouble)" },
       { "]t", function() require("todo-comments").jump_next() end, desc = "Next TODO" },
       { "[t", function() require("todo-comments").jump_prev() end, desc = "Prev TODO" },
@@ -92,7 +92,79 @@ return {
     opts = {},
   },
 
-  -- Modern code folding with LSP/Treesitter providers
+  -- Multi-cursor editing using Neovim's modern API
+  {
+    "jake-stewart/multicursor.nvim",
+    branch = "1.0",
+    event = "VeryLazy",
+    keys = {
+      { "<leader>m", mode = { "n", "v" }, function() require("multicursor-nvim").matchAddCursor() end, desc = "Add Cursor on Word" },
+      { "<C-Down>",  mode = { "n", "v" }, function() require("multicursor-nvim").lineAddCursor(1) end, desc = "Add Cursor Below" },
+      { "<C-Up>",    mode = { "n", "v" }, function() require("multicursor-nvim").lineAddCursor(-1) end, desc = "Add Cursor Above" },
+      { "<leader>M", mode = { "n", "v" }, function() require("multicursor-nvim").matchAllAddCursors() end, desc = "Add Cursors to All Matches" },
+      { "<C-LeftMouse>", mode = "n",      function() require("multicursor-nvim").handleMouse() end,    desc = "Mouse Add Cursor" },
+      { "<esc>",     mode = "n", function()
+          local mc = require("multicursor-nvim")
+          if not mc.cursorsEnabled() then mc.enableCursors()
+          elseif mc.hasCursors() then mc.clearCursors()
+          else return "<esc>" end
+        end, expr = true, desc = "Clear Cursors / Esc" },
+    },
+    config = function()
+      require("multicursor-nvim").setup()
+    end,
+  },
+
+  -- Refactoring: extract function/var, inline, debug prints
+  {
+    "ThePrimeagen/refactoring.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+    },
+    keys = {
+      { "<leader>re", mode = "x", function() require("refactoring").refactor("Extract Function") end, desc = "Extract Function" },
+      { "<leader>rf", mode = "x", function() require("refactoring").refactor("Extract Function To File") end, desc = "Extract Function To File" },
+      { "<leader>rv", mode = "x", function() require("refactoring").refactor("Extract Variable") end, desc = "Extract Variable" },
+      { "<leader>rI", mode = "n", function() require("refactoring").refactor("Inline Function") end, desc = "Inline Function" },
+      { "<leader>ri", mode = { "n", "x" }, function() require("refactoring").refactor("Inline Variable") end, desc = "Inline Variable" },
+      { "<leader>rb", mode = "n", function() require("refactoring").refactor("Extract Block") end, desc = "Extract Block" },
+      { "<leader>rB", mode = "n", function() require("refactoring").refactor("Extract Block To File") end, desc = "Extract Block To File" },
+      { "<leader>rs", mode = "n", function() require("refactoring").select_refactor() end, desc = "Select Refactor" },
+      { "<leader>rp", mode = "n", function() require("refactoring").debug.printf({ below = false }) end, desc = "Debug Print" },
+      { "<leader>rP", mode = { "n", "x" }, function() require("refactoring").debug.print_var() end, desc = "Debug Print Variable" },
+      { "<leader>rc", mode = "n", function() require("refactoring").debug.cleanup({}) end, desc = "Debug Cleanup" },
+    },
+    opts = {},
+  },
+
+  -- 30+ extra text objects: value, key, subword, number, chain, indent, URL…
+  -- Keep the defaults, but disable the few that duplicate mini.ai (brackets /
+  -- quotes / argument) or collide with its `g` buffer object, so the three
+  -- text-object providers (mini.ai, treesitter-textobjects, this) never fight
+  -- over the same a/i keys. Unique objects (av/iv value, ak/ik key, aS subword,
+  -- an number, am chain-member, ii/ai indent, L url, ! diagnostic) stay put.
+  {
+    "chrisgrieser/nvim-various-textobjs",
+    event = "VeryLazy",
+    opts = {
+      keymaps = {
+        useDefaults = true,
+        disabledDefaults = {
+          "ao", "io", -- anyBracket            -> mini.ai brackets ( ) [ ] { } b
+          "aq", "iq", -- anyQuote              -> mini.ai quotes " ' ` q
+          "a,", "i,", -- argument              -> mini.ai argument a
+          "ag", "ig", -- greedyOuterIndentation -> collides w/ mini.ai buffer g
+        },
+      },
+    },
+  },
+
+  -- Modern code folding with LSP/Treesitter providers.
+  -- Kept over Neovim 0.12's native `vim.lsp.foldexpr` / LazyVim's treesitter
+  -- foldexpr because ufo adds real UX on top: fold-peek on `K` (see
+  -- config/keymaps.lua) and the "···  N lines" fold text below. To go native
+  -- instead, remove this spec and set `vim.o.foldexpr = "v:lua.vim.lsp.foldexpr"`.
   {
     "kevinhwang91/nvim-ufo",
     dependencies = {
@@ -152,5 +224,12 @@ return {
         return newVirtText
       end,
     },
+  },
+
+  -- Translate cryptic TypeScript compiler errors into plain English inline
+  {
+    "dmmulroy/ts-error-translator.nvim",
+    ft = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
+    opts = {},
   },
 }
