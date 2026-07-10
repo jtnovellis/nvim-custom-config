@@ -5,7 +5,7 @@ Complete reference for this LazyVim-based Neovim configuration.
 - **Leader** = `Space` · **Local leader** = `Space`
 - Built on [LazyVim](https://www.lazyvim.org/). Most keymaps below are inherited from
   LazyVim core/extras; sections marked **(custom)** are defined in this config's own files.
-- Theme: `kanagawa-dragon` on a true-black background. Picker/completion: `snacks.nvim` +
+- Theme: `catppuccin` (mocha). Picker/completion: `snacks.nvim` +
   `blink.cmp`. File explorer: `oil.nvim` (neo-tree disabled).
 - A key shown like `<leader>ff` means press `Space` then `f` then `f`.
 
@@ -662,6 +662,12 @@ Ruff (`ruff_format` + `ruff_organize_imports`) for Python.
 **Format-on-save is ON** by default (toggle with `<leader>uf`). ESLint auto-fixes on save
 (`lazyvim_eslint_auto_format = true`). Trailing whitespace is stripped on every save.
 
+**Markdown linting** runs `markdownlint-cli2` (nvim-lint), pointed at a global config
+`~/.markdownlint-cli2.yaml` via `lua/plugins/linting.lua` — passed explicitly with `--config`
+since the tool otherwise only searches from the file's dir up to cwd and would never find a
+home-dir config. Noisy rules like `MD013/line-length` are disabled there, for every project.
+Edit `~/.markdownlint-cli2.yaml` to toggle rules; do not edit `linting.lua`.
+
 ## 23. Refactoring
 
 Custom keymaps via `refactoring.nvim` under `<leader>r`. Visual-mode extracts operate on the
@@ -892,7 +898,9 @@ debugger runs via DAP (`<leader>d*`, §37).
 ## 32. Markdown
 
 `render-markdown.nvim` renders headings/code/tables inline; `markdown-preview.nvim` opens a
-live browser preview. `conceallevel=2` hides markup characters.
+live browser preview. `conceallevel=2` hides markup characters. Lint diagnostics come from
+`markdownlint-cli2`; noisy rules (e.g. `MD013/line-length`) are turned off via the global
+`~/.markdownlint-cli2.yaml` — see §22.
 
 | Key       | Action                              |
 | --------- | ----------------------------------- |
@@ -1192,15 +1200,14 @@ many of these; deps like `plenary`, `nui`, `nvim-nio`, `promise-async`, `friendl
 | `which-key.nvim` | Popup showing available keys after a prefix |
 | `snacks.nvim` | Picker, dashboard, notifier, terminal, scratch, git, scroll, indent, zen |
 | `noice.nvim` | Cmdline + messages UI |
-| `mini.icons` / `nvim-web-devicons` | File icons (web-devicons holds custom per-ext colors) |
+| `mini.icons` / `nvim-web-devicons` | File icons |
 
 ### Colorscheme / UI
 
 | Plugin | Purpose |
 | ------ | ------- |
-| `kanagawa` | Active theme (`kanagawa-dragon`, forced true-black) |
-| `tokyonight.nvim` / `catppuccin` | Alternate themes (installed, inactive) |
-| `lualine.nvim` | Statusline (dragon-themed) |
+| `catppuccin` | Active theme (mocha flavour) |
+| `lualine.nvim` | Statusline (catppuccin theme) |
 | `bufferline.nvim` | Buffer tabs at top |
 | `incline.nvim` | Floating filename per window |
 | `nvim-colorizer.lua` | Inline color swatches (catgoose fork; CSS/Tailwind) |
@@ -1239,7 +1246,7 @@ many of these; deps like `plenary`, `nui`, `nvim-nio`, `promise-async`, `friendl
 | `mason.nvim` (+ `mason-lspconfig`, `mason-nvim-dap`) | Install LSPs/DAPs/tools |
 | `blink.cmp` | Completion engine |
 | `conform.nvim` | Formatting (Prettier, Ruff) |
-| `nvim-lint` | Linting (ESLint) |
+| `nvim-lint` | Linting (ESLint, markdownlint-cli2) |
 | `nvim-treesitter` | Syntax/indent/folds via parsers |
 | `ts-error-translator.nvim` | Plain-English TS errors |
 | `package-info.nvim` | package.json version management |
@@ -1305,14 +1312,15 @@ dropped from the flutter spec's `dependencies` if you want to slim the install.
 | Format on save | On (conform). Toggle with `<leader>uf` / `<leader>uF` |
 | ESLint auto-fix on save | On (`lazyvim_eslint_auto_format = true`) |
 | Python LSP | `basedpyright` + `ruff` (set via `lazyvim_python_lsp`) |
+| Markdown lint rules | `markdownlint-cli2` reads `~/.markdownlint-cli2.yaml` (MD013 off); wired via `--config` in `lua/plugins/linting.lua` |
 
 ### Appearance
 
 | Item | Detail |
 | ---- | ------ |
-| Theme | `kanagawa-dragon`, background forced to true black `#000000` |
+| Theme | `catppuccin` (mocha flavour) |
 | Dashboard | Sober `JTNOVELLIS` ANSI-shadow wordmark (snacks dashboard) |
-| Statusline/bufferline | Recolored to the muted dragon palette |
+| Statusline/bufferline | Themed via catppuccin's native lualine/bufferline integrations |
 
 ## 47. Workflow Walkthroughs
 

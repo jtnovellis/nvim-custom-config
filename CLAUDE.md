@@ -52,15 +52,19 @@ replace a whole config. Patterns in use here:
 - `enabled = false` — disable a LazyVim default (`oil.lua` disables `neo-tree`).
 
 Files are grouped by concern, not by plugin: `ui.lua` (theme surfaces), `editor.lua`, `lsp.lua`,
-`completion.lua`, `formatting.lua`, `treesitter.lua`, `git.lua`, `oil.lua`, `db.lua`, `testing.lua`,
-`flutter.lua`, `colorscheme.lua`.
+`completion.lua`, `formatting.lua`, `linting.lua`, `treesitter.lua`, `git.lua`, `oil.lua`, `db.lua`,
+`testing.lua`, `flutter.lua`, `colorscheme.lua`.
 
 **Deliberate stack choices (don't "fix" these back to LazyVim defaults):**
 - File explorer is **oil.nvim** (`-` opens parent, `<leader>fo` float); neo-tree is disabled.
 - Picker/dashboard/notifier is **snacks.nvim**; completion is **blink.cmp**; theme is
-  **kanagawa-dragon** forced to true-black `#000000` (`colorscheme.lua`).
+  **catppuccin** (mocha flavour, `colorscheme.lua`).
 - Python LSP is **basedpyright** + **ruff** (set via `vim.g.lazyvim_python_lsp` in `options.lua`).
 - TypeScript LSP is **vtsls**. ESLint auto-format on save is on (`vim.g.lazyvim_eslint_auto_format`).
+- Markdown linting (`markdownlint-cli2` via nvim-lint) is forced to read a global
+  `~/.markdownlint-cli2.yaml` through `--config` in `linting.lua` (MD013/line-length is off there).
+  This is deliberate: the tool only searches from the file's dir up to cwd, so a home-dir config is
+  never found on its own. Change rules in `~/.markdownlint-cli2.yaml`, not in `linting.lua`.
 - Scroll animation is **mini.animate** only — the `ui.mini-animate` extra disables `snacks.scroll`,
   so do **not** add neoscroll or a second scroll animator (it was removed for exactly this reason).
 
