@@ -36,6 +36,7 @@ core → import **extras** → import the user's `plugins/` directory **last** s
 keymaps/autocmds on `VeryLazy`).
 
 **Two sources of truth for enabled extras — keep them in sync:**
+
 - `lua/config/lazy.lua` — the actual `{ import = "..." }` specs that load (authoritative at runtime).
 - `lazyvim.json` — what `:LazyExtras` reads/writes in the UI.
 
@@ -46,6 +47,7 @@ listed in `lazyvim.json`. When adding/removing an extra, update both files or th
 table that is **merged into** the corresponding LazyVim default by plugin repo name. To extend, return
 `{ "<repo>", opts = {...} }` and LazyVim deep-merges your `opts` over its defaults — you rarely
 replace a whole config. Patterns in use here:
+
 - `opts = function(_, opts) ... end` — mutate/extend the existing opts table (see `ui.lua` lualine).
 - `opts = {}` table — deep-merged (most files).
 - `config = function(_, opts) require(...).setup(opts) end` — take full control of setup (colorscheme, colorizer).
@@ -56,6 +58,7 @@ Files are grouped by concern, not by plugin: `ui.lua` (theme surfaces), `editor.
 `testing.lua`, `flutter.lua`, `colorscheme.lua`.
 
 **Deliberate stack choices (don't "fix" these back to LazyVim defaults):**
+
 - File explorer is **oil.nvim** (`-` opens parent, `<leader>fo` float); neo-tree is disabled.
 - Picker/dashboard/notifier is **snacks.nvim**; completion is **blink.cmp**; theme is
   **catppuccin** (mocha flavour, `colorscheme.lua`).

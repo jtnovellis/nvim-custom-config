@@ -7,12 +7,14 @@ Contents, Plugin Catalog) are the ones most often forgotten — they're flagged.
 
 Section numbers refer to the `## N. Title` headings in KEYMAPS.md. The three
 always-check secondary tables live near the top of the file:
+
 - **Cheatsheet** — "30 most-used keys" (curated; only everyday keys).
 - **Leader-prefix map** — what each `<leader>X` group is for (update when a
   group is added/removed/repurposed).
 - **Table of Contents** — update only when a `## N.` heading is added/renamed.
 
 And one always-check reference table near the bottom:
+
 - **§45 Plugin Catalog** — update whenever a plugin spec is added or removed.
 
 ---
@@ -20,7 +22,9 @@ And one always-check reference table near the bottom:
 ## By config file
 
 ### lua/config/keymaps.lua  (custom global keymaps)
+
 Defines the repo's own keymaps and overrides. Depending on what you touched:
+
 - Window/split/buffer/tab keys → §10, §11, §12
 - UI toggle keys (`<leader>u*`) → §13
 - LSP / hover (`smart_hover` on `K`, `<leader>K`) → §19, §27 (fold-peek), §48 (precedence)
@@ -30,16 +34,19 @@ Defines the repo's own keymaps and overrides. Depending on what you touched:
 Mark these rows as **custom** (`### Custom (this config)` or `(custom)` inline).
 
 ### lua/config/options.lua  (editor options + LazyVim globals)
+
 - `vim.opt.*` (scrolloff, conceallevel, cursorline, pumblend, winblend, …) → §46 "Editor options"
 - `vim.g.lazyvim_python_lsp` → §46 "Formatting / linting" (Python LSP row) and §30
 - `vim.g.lazyvim_eslint_auto_format` → §46 "Formatting / linting"
 - No keymaps live here; never add key rows from this file.
 
 ### lua/config/autocmds.lua  (auto behaviors)
+
 - Trailing-whitespace trim, file auto-reload, yank highlight, etc. → §46 "Autocommands"
 - These are behaviors, not keys → §46 only (plus a workflow note in §47 if relevant).
 
 ### lua/config/lazy.lua  (extras imports + load order)
+
 - Enabling/disabling a LazyVim extra changes keymaps AND plugins → update whichever
   feature section the extra serves, the Plugin Catalog (§45), and Leader-prefix map
   if it adds a group.
@@ -66,9 +73,10 @@ Mark these rows as **custom** (`### Custom (this config)` or `(custom)` inline).
 | `flutter.lua` | §31 Flutter / Dart | Leader-prefix `<leader>F`, §45, §47 "Flutter hot-reload" |
 
 Notes:
+
 - **kulala / HTTP** (§38, `<leader>R`) comes from the `util.rest` extra in
-  `lazy.lua`, not a file in `lua/plugins/`. Edit §38 + Leader-prefix `<leader>R`
-  + §47 "HTTP request with kulala".
+  `lazy.lua`, not a file in `lua/plugins/`. Edit §38 + Leader-prefix
+  `<leader>R` + §47 "HTTP request with kulala".
 - **DAP / debugging** (§37, `<leader>d`) is largely LazyVim extras + spec; if you
   add debug keymaps update §37, Leader-prefix `<leader>d`, and §47 debug walkthroughs.
 - **Pickers / search** (§14, §15) are snacks-driven LazyVim defaults; touch these
