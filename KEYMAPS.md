@@ -25,10 +25,12 @@ Complete reference for this LazyVim-based Neovim configuration.
 ## Table of Contents
 
 **Quick start**
+
 - [Cheatsheet — 30 most-used keys](#cheatsheet--30-most-used-keys)
 - [Leader-prefix map](#leader-prefix-map)
 
 **Part I — Vim Fundamentals**
+
 - [1. Modes](#1-modes)
 - [2. Motions & Navigation](#2-motions--navigation)
 - [3. Editing & Operators](#3-editing--operators)
@@ -39,6 +41,7 @@ Complete reference for this LazyVim-based Neovim configuration.
 - [8. Marks, Jumps, Macros, Dot-Repeat](#8-marks-jumps-macros-dot-repeat)
 
 **Part II — Config Core (LazyVim)**
+
 - [9. General Editing](#9-general-editing)
 - [10. Windows & Splits](#10-windows--splits)
 - [11. Buffers](#11-buffers)
@@ -46,6 +49,7 @@ Complete reference for this LazyVim-based Neovim configuration.
 - [13. UI Toggles](#13-ui-toggles)
 
 **Part III — Finding & Navigating**
+
 - [14. Pickers (files, grep, everything)](#14-pickers-files-grep-everything)
 - [15. Search Namespace `<leader>s`](#15-search-namespace-leaders)
 - [16. Flash — Jump Anywhere](#16-flash--jump-anywhere)
@@ -53,6 +57,7 @@ Complete reference for this LazyVim-based Neovim configuration.
 - [18. Symbols & Outline](#18-symbols--outline)
 
 **Part IV — Coding**
+
 - [19. LSP — Code Intelligence](#19-lsp--code-intelligence)
 - [20. Completion (blink.cmp)](#20-completion-blinkcmp)
 - [21. Diagnostics & Trouble](#21-diagnostics--trouble)
@@ -65,23 +70,27 @@ Complete reference for this LazyVim-based Neovim configuration.
 - [28. Comments & Auto-tags](#28-comments--auto-tags)
 
 **Part V — Languages**
+
 - [29. TypeScript / JavaScript / React](#29-typescript--javascript--react)
 - [30. Python](#30-python)
 - [31. Flutter / Dart](#31-flutter--dart)
 - [32. Markdown](#32-markdown)
 
 **Part VI — Git**
+
 - [33. Gitsigns — Hunks & Blame](#33-gitsigns--hunks--blame)
 - [34. Neogit & Diffview](#34-neogit--diffview)
 - [35. Git Pickers & Browse](#35-git-pickers--browse)
 
 **Part VII — Run / Test / Debug / Data**
+
 - [36. Testing (Neotest)](#36-testing-neotest)
 - [37. Debugging (DAP)](#37-debugging-dap)
 - [38. HTTP Client (kulala)](#38-http-client-kulala)
 - [39. Database (dadbod)](#39-database-dadbod)
 
 **Part VIII — Misc & Productivity**
+
 - [40. Yank Ring (yanky)](#40-yank-ring-yanky)
 - [41. Sessions](#41-sessions)
 - [42. Terminal](#42-terminal)
@@ -89,6 +98,7 @@ Complete reference for this LazyVim-based Neovim configuration.
 - [44. Scratch, Profiler & Toggles](#44-scratch-profiler--toggles)
 
 **Part IX — Reference**
+
 - [45. Plugin Catalog](#45-plugin-catalog)
 - [46. Config Behaviors](#46-config-behaviors)
 - [47. Workflow Walkthroughs](#47-workflow-walkthroughs)
@@ -543,14 +553,59 @@ in operator-pending mode** (see [§48](#48-key-precedence-notes)).
 | `` ` ``   | `cd` to this directory              |
 | `~`       | `tcd` (tab-local cd) here           |
 | `gs`      | Change sort order                   |
+| `gS`      | Refresh git status signs            |
 | `gx`      | Open file with external program     |
 | `g.`      | Toggle hidden files                 |
 | `g\`      | Toggle trash view                   |
+| `<C-l>`   | Refresh directory listing           |
 | `g?`      | Show Oil help                       |
 | `q`       | Close Oil                           |
 
 **Edit the filesystem:** rename a line to rename a file; `dd` a line to delete; `p` to copy;
 then `:w` to apply the changes. Create a new file by adding a line with a name.
+
+**Git status:** `oil-git-status.nvim` shows each file's git status as two gutter symbols —
+index/staged and working tree, the same pair `git status --short` prints — computed
+asynchronously per directory. Only active inside a git repo; requires `signcolumn = "yes:2"`
+(set in `oil.lua`). A directory shows `M` if anything inside it changed.
+
+LazyVim renders the gutter through `snacks.statuscolumn`, so the two symbols are placed
+either side of the line number: **index on the left, working tree on the right** (the same
+slot Gitsigns uses in normal buffers). See §46 for why.
+
+Symbols and colors are customized in `oil.lua` (catppuccin palette, one color per status).
+The index column is drawn **bold** so staged and unstaged changes stay distinguishable:
+
+| Symbol | Status | Color |
+| ------ | ------ | ----- |
+| `+`    | Added | green |
+| `~`    | Modified | yellow |
+| `-`    | Deleted | red |
+| `?`    | Untracked | teal |
+| `R`    | Renamed | blue |
+| `C`    | Copied | sky |
+| `T`    | Type changed | flamingo |
+| `!`    | Unmerged (conflict) | peach, bold |
+| `·`    | Ignored | overlay0 (dim) |
+| (blank) | Unmodified | — |
+
+Override a symbol via the `symbols.index` / `symbols.working_tree` tables, and a color via the
+`OilGitStatusIndex*` / `OilGitStatusWorkingTree*` highlight groups (both in `oil.lua`).
+
+**Refreshing:** upstream only recomputes on first render and after an Oil mutation, so signs go
+stale after staging or committing elsewhere. This config adds refreshes on Oil buffer re-entry,
+on regaining terminal focus (git run in another terminal), and on Neogit/Gitsigns events. To
+force one: `gS` inside the buffer, or `:OilGitRefresh` for every open Oil buffer.
+
+**References:**
+
+| Resource | Where |
+| -------- | ----- |
+| oil.nvim | <https://github.com/stevearc/oil.nvim> · `:help oil` |
+| oil-git-status.nvim | <https://github.com/refractalize/oil-git-status.nvim> |
+| Config in this repo | `lua/plugins/oil.lua` |
+| Sign symbols / colors | `symbols.*` tables and `OilGitStatus*` highlight groups in `oil.lua` |
+| Gutter slot routing | `snacks.nvim` `statuscolumn.git.patterns` in `oil.lua` |
 
 ## 18. Symbols & Outline
 
@@ -567,9 +622,9 @@ then `:w` to apply the changes. Create a new file by adding a line with a name.
 
 ## 19. LSP — Code Intelligence
 
-Active when a language server is attached. Servers configured: `vtsls` (TS/JS), `basedpyright`
-+ `ruff` (Python), `cssls`, `html`, `emmet_ls`, `tailwindcss`, `jsonls`, `yamlls`, `dockerls`,
-`dartls` (via flutter-tools), `lua_ls`.
+Active when a language server is attached. Servers configured: `vtsls` (TS/JS),
+`basedpyright` + `ruff` (Python), `cssls`, `html`, `emmet_ls`, `tailwindcss`, `jsonls`,
+`yamlls`, `dockerls`, `dartls` (via flutter-tools), `lua_ls`.
 
 ### Navigation
 
@@ -1081,7 +1136,7 @@ Send HTTP requests from `.http` files. Under `<leader>R`. Most keys are filetype
 | `<leader>Rq` | Close response window             |
 
 **Workflow:** open a `.http` file, write `GET https://api...`, put cursor in the block, press
-`<leader>Rs`. Use `### ` separators between requests; `<leader>Re` switches env files.
+`<leader>Rs`. Use `###` separators between requests; `<leader>Re` switches env files.
 
 ## 39. Database (dadbod)
 
@@ -1278,6 +1333,7 @@ many of these; deps like `plenary`, `nui`, `nvim-nio`, `promise-async`, `friendl
 | Plugin | Purpose |
 | ------ | ------- |
 | `oil.nvim` | Edit the filesystem as a buffer (`-`) |
+| `oil-git-status.nvim` | Git status sign columns inside Oil buffers |
 
 ## 46. Config Behaviors
 
@@ -1290,6 +1346,7 @@ Non-keymap behaviors baked into this config.
 | Trim trailing whitespace | Stripped from all lines on every `:w` |
 | Auto-reload files | Files changed outside nvim reload on focus/buffer-enter |
 | Yank highlight | Yanked text flashes (IncSearch hl) for 200ms |
+| Oil git status refresh | Oil signs recompute on buffer re-entry, `FocusGained`, and Neogit/Gitsigns events (see §17) |
 
 ### Editor options
 
@@ -1321,10 +1378,13 @@ dropped from the flutter spec's `dependencies` if you want to slim the install.
 | Theme | `catppuccin` (mocha flavour) |
 | Dashboard | Sober `JTNOVELLIS` ANSI-shadow wordmark (snacks dashboard) |
 | Statusline/bufferline | Themed via catppuccin's native lualine/bufferline integrations |
+| Oil git status colors | Per-status catppuccin colors, re-applied on `ColorScheme` (see §17) |
+| Oil gutter slot routing | `snacks.statuscolumn` keeps only the first sign per type and reserves its right slot for fold/git signs. Oil emits two same-type signs, so the working-tree one was dropped and the gutter looked empty. `statuscolumn.git.patterns` gains `OilGitStatusWorkingTree` so it is typed as a git sign and lands on the right |
 
 ## 47. Workflow Walkthroughs
 
 ### Debug a TypeScript / Vitest test
+
 1. Open the test file. `<leader>tt` runs the file; `<leader>tr` runs the nearest test.
 2. For a failing test, set a breakpoint on a line with `<leader>db`.
 3. `<leader>td` debugs the nearest test (launches `js-debug-adapter`).
@@ -1332,32 +1392,38 @@ dropped from the flutter spec's `dependencies` if you want to slim the install.
 5. Inspect a variable: select it and `<leader>de`. Stop with `<leader>dt`.
 
 ### Debug Python
+
 1. Select the interpreter once with `<leader>cv` (venv-selector).
 2. `<leader>db` to set breakpoints. `<leader>dPt` debugs the nearest method, `<leader>dPc` a class.
 3. Use the same step/inspect keys as above.
 
 ### Git review loop
+
 1. `]h` / `[h` to walk hunks; `<leader>ghp` previews, `<leader>ghs` stages, `<leader>ghr` resets.
 2. `<leader>gn` opens Neogit for a full view; stage with `s`, commit with `cc`.
 3. For a thorough diff, `:DiffviewOpen`; browse file history with `<leader>gf`.
 4. Quick terminal Git: `<leader>gg` (lazygit).
 
 ### Flutter hot-reload dev loop
+
 1. `<leader>Fd` pick a device (or `<leader>Fe` an emulator).
 2. `<leader>Fr` to run. Edit code, save → `<leader>Fh` hot reload (or `<leader>FR` restart).
 3. `<leader>Ft` opens DevTools; `<leader>Fo` toggles the widget outline.
 
 ### HTTP request with kulala
+
 1. Create `requests.http`. Write `GET https://api.example.com/users` (blank line, then headers/body).
 2. Cursor in the block → `<leader>Rs` to send. `<leader>Rt` toggles header/body view.
 3. Separate multiple requests with `###`. Switch env with `<leader>Re`.
 
 ### Database query with dadbod
+
 1. `<leader>Du` opens the drawer; `<leader>Da` to add a connection URL.
 2. Expand the connection → open a table (auto `SELECT`) or a new query buffer.
 3. Write SQL (completion via dadbod-completion) → `<leader>S` to execute.
 
 ### Refactor + rename flow
+
 1. Visually select an expression → `<leader>rv` extract variable, or `<leader>re` extract function.
 2. Rename a symbol everywhere with `<leader>cr`; rename the file (updating imports) with `<leader>cR`.
 3. For TS, clean imports with `<leader>co` / `<leader>cu`.
@@ -1377,6 +1443,7 @@ so you know what actually fires:
 | `an`/`in` | — | mini.ai **next** object | mini.ai next object |
 
 Notes:
+
 - Because `s`/`S` are Flash, use `cl` for the old "substitute char" and `cc` for "substitute line".
 - In normal mode `n`/`N` still cycle search matches as usual; the text-object meaning of `n`
   only applies after an operator or in visual mode.
