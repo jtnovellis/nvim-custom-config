@@ -1369,7 +1369,7 @@ dropped from the flutter spec's `dependencies` if you want to slim the install.
 | Format on save | On (conform). Toggle with `<leader>uf` / `<leader>uF` |
 | ESLint auto-fix on save | On (`lazyvim_eslint_auto_format = true`) |
 | Python LSP | `basedpyright` + `ruff` (set via `lazyvim_python_lsp`) |
-| Markdown lint rules | `markdownlint-cli2` reads `~/.markdownlint-cli2.yaml` (MD013 off); wired via `--config` in `lua/plugins/linting.lua` |
+| Markdown lint rules | `markdownlint-cli2` reads `.markdownlint-cli2.yaml` from this repo (MD013, MD060, MD036, MD025 off); wired via `--config` in `lua/plugins/linting.lua`. `~/.markdownlint-cli2.yaml` symlinks to it for CLI use |
 
 ### Appearance
 

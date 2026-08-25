@@ -1,0 +1,32 @@
+# Global markdownlint-cli2 config.
+#
+# Neovim reads this for every markdown buffer: lua/plugins/linting.lua passes it
+# explicitly with --config, because markdownlint-cli2 only searches from the
+# linted file's directory *up to* cwd and so would never find a home-dir config
+# on its own. Edit rules here, not in linting.lua.
+#
+# Rule reference: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+
+config:
+  # MD013 line-length: off. Prose wraps by hand and wide GFM tables routinely
+  # exceed any column limit.
+  MD013: false
+
+  # MD060 table-column-style: off. Tables are hand-maintained; pipes are not
+  # padded to align columns, and enforcing it would rewrite every table.
+  MD060: false
+
+  # MD036 no-emphasis-as-heading: off. Bold is used deliberately as a
+  # lightweight sub-label inside a section ("**Inside an Oil buffer:**") and as
+  # group labels in tables of contents.
+  MD036: false
+
+  # MD025 single-title: off. Long reference docs use several top-level
+  # "# Part N — ..." headings as major dividers within one file.
+  MD025: false
+
+  # Everything else stays on, including:
+  #   MD022 blanks-around-headings
+  #   MD032 blanks-around-lists
+  #   MD004 ul-style
+  #   MD038 no-space-in-code

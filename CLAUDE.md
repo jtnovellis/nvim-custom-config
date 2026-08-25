@@ -64,10 +64,14 @@ Files are grouped by concern, not by plugin: `ui.lua` (theme surfaces), `editor.
   **catppuccin** (mocha flavour, `colorscheme.lua`).
 - Python LSP is **basedpyright** + **ruff** (set via `vim.g.lazyvim_python_lsp` in `options.lua`).
 - TypeScript LSP is **vtsls**. ESLint auto-format on save is on (`vim.g.lazyvim_eslint_auto_format`).
-- Markdown linting (`markdownlint-cli2` via nvim-lint) is forced to read a global
-  `~/.markdownlint-cli2.yaml` through `--config` in `linting.lua` (MD013/line-length is off there).
-  This is deliberate: the tool only searches from the file's dir up to cwd, so a home-dir config is
-  never found on its own. Change rules in `~/.markdownlint-cli2.yaml`, not in `linting.lua`.
+- Markdown linting (`markdownlint-cli2` via nvim-lint) is forced to read `.markdownlint-cli2.yaml`
+  through `--config` in `linting.lua`, resolved via `stdpath("config")` so it works from a fresh
+  clone. This is deliberate: the tool only searches from the file's dir up to cwd, so a config
+  outside the project is never found on its own. `~/.markdownlint-cli2.yaml` is a symlink to the
+  repo copy for CLI use outside nvim; nvim does not depend on that symlink. Change rules in
+  `.markdownlint-cli2.yaml`, not in `linting.lua`. Note a missing config makes the linter exit
+  non-zero with no parseable output, and nvim-lint's `ignore_exitcode` makes that fail **silently**
+  with zero diagnostics — so verify linting still reports after touching this.
 - Scroll animation is **mini.animate** only — the `ui.mini-animate` extra disables `snacks.scroll`,
   so do **not** add neoscroll or a second scroll animator (it was removed for exactly this reason).
 
