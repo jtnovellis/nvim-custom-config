@@ -16,7 +16,10 @@ assistant plugin. This is a deliberate, standing decision.
 ## Commands
 
 - **Format Lua** (the only "lint/build" step): `stylua lua/` — config in `stylua.toml` (2-space
-  indent, 120 column width). Run after editing any `.lua` file.
+  indent, 120 column width). Run after editing any `.lua` file. Caveat: `db.lua`, `editor.lua`
+  and `git.lua` do **not** currently satisfy `stylua --check` on purpose — they use aligned `=`
+  columns and single-line `keys` entries that stylua would explode. Format the code you add, but
+  don't run `stylua lua/` across the repo unless you mean to reflow those three.
 - **Syntax-check a Lua file headlessly** (no UI):
   `nvim --headless -c "luafile <path>" -c "qa"` — surfaces parse/load errors.
 - **Verify a keymap resolves** (ground truth, not guesswork): launch headless, force-load the plugin
@@ -35,13 +38,17 @@ core → import **extras** → import the user's `plugins/` directory **last** s
 `lua/config/{options,keymaps,autocmds}.lua` are auto-sourced by LazyVim (options before startup,
 keymaps/autocmds on `VeryLazy`).
 
-**Two sources of truth for enabled extras — keep them in sync:**
+**`lazyvim.json` is the single source of truth for extras.** LazyVim's own
+`lazyvim/plugins/xtras.lua` imports every extra listed there, so it loads for real — it is not
+just UI state. `lua/config/lazy.lua` deliberately declares **no** extras: an extra imported there
+also loads, but `:LazyExtras` cannot see or toggle it, and the two lists drift silently. That
+already happened once — `astro`, `go`, `rust`, `terraform`, and `toml` got enabled through the UI
+and pulled in rustaceanvim, crates.nvim, neotest-golang, nvim-dap-go, gopls, rust_analyzer and a
+Go toolchain Mason retried (and failed) on every startup, while `lazy.lua` showed no sign of it.
 
-- `lua/config/lazy.lua` — the actual `{ import = "..." }` specs that load (authoritative at runtime).
-- `lazyvim.json` — what `:LazyExtras` reads/writes in the UI.
-
-`lazy.lua` currently imports `lazyvim.plugins.extras.util.rest` (kulala HTTP client) which is **not**
-listed in `lazyvim.json`. When adding/removing an extra, update both files or the UI and reality drift.
+Add or remove extras with `:LazyExtras` (or by editing `lazyvim.json`), never by adding an import
+to `lazy.lua`. After removing one, run `:Lazy clean` so orphaned plugins and their `lazy-lock.json`
+entries go too.
 
 **How customization works (critical):** every file in `lua/plugins/*.lua` returns a lazy.nvim spec
 table that is **merged into** the corresponding LazyVim default by plugin repo name. To extend, return
@@ -52,6 +59,21 @@ replace a whole config. Patterns in use here:
 - `opts = {}` table — deep-merged (most files).
 - `config = function(_, opts) require(...).setup(opts) end` — take full control of setup (colorscheme, colorizer).
 - `enabled = false` — disable a LazyVim default (`oil.lua` disables `neo-tree`).
+
+**Two merge traps that fail silently — both have already bitten this repo:**
+
+- **List-valued opts concatenate, they don't replace.** Restating a LazyVim list verbatim
+  duplicates it. `completion.lua` once redeclared blink's `sources.default`, producing
+  `{ lsp, path, snippets, buffer, lsp, path, snippets, buffer }`. The same mechanism makes the
+  `ensure_installed` lists in `lsp.lua` / `treesitter.lua` additive, which *is* what you want
+  there — the overlap with LazyVim's own entries is deliberate insurance against an extra being
+  toggled off, and both tools dedupe on install. Verify a merged result with
+  `LazyVim.opts("<plugin>")` in a headless probe, not by reading the spec.
+- **`on_attach` / `config` replace, they don't extend.** A key-defining `on_attach` (gitsigns) or
+  a `config` function (bufferline) overrides LazyVim's entirely and takes its extras down with it —
+  gitsigns lost `]H`/`[H`, visual stage/reset, `<leader>gh{S,u,R,B,D}` and the `ih` text object;
+  bufferline lost the `BufAdd`/`BufDelete` autocmd that repairs it after a session restore. Prefer
+  `opts = function(_, opts) ... end` and let LazyVim's own `config` run.
 
 Files are grouped by concern, not by plugin: `ui.lua` (theme surfaces), `editor.lua`, `lsp.lua`,
 `completion.lua`, `formatting.lua`, `linting.lua`, `treesitter.lua`, `git.lua`, `oil.lua`, `db.lua`,
@@ -95,7 +117,12 @@ no emoji, no box-drawing.
 
 ## Non-keymap behaviors (in `config/`)
 
-- `autocmds.lua`: trims trailing whitespace on save (all buffers); auto-reloads files changed on disk
-  (`FocusGained`/`BufEnter`/`CursorHold`); highlights yanked text for 200ms.
-- `options.lua`: `conceallevel=2`, `scrolloff`/`sidescrolloff=8`, opaque popups (`pumblend`/`winblend=0`),
-  `cursorline` on.
+- `autocmds.lua`: trims trailing whitespace on save — but skips markdown (two trailing spaces are
+  a hard line break, which markdownlint's MD009 allows) and any buffer with a non-empty `buftype`
+  (oil listings, terminals, quickfix), and uses `keeppatterns` so the search register survives;
+  auto-reloads files changed on disk (`FocusGained`/`BufEnter`/`CursorHold`); highlights yanked
+  text for 200ms.
+- `options.lua`: `conceallevel=2`, `scrolloff`/`sidescrolloff=8`, `cursorline` on, and
+  `pumblend`/`winblend=0`. The blend values are 0 because catppuccin's `transparent_background`
+  is on (`colorscheme.lua`) — Neovim does no blending of its own, so floats take the terminal
+  background cleanly instead of double-blending.

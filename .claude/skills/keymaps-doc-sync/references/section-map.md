@@ -45,13 +45,22 @@ Mark these rows as **custom** (`### Custom (this config)` or `(custom)` inline).
 - Trailing-whitespace trim, file auto-reload, yank highlight, etc. → §46 "Autocommands"
 - These are behaviors, not keys → §46 only (plus a workflow note in §47 if relevant).
 
-### lua/config/lazy.lua  (extras imports + load order)
+### lua/config/lazy.lua  (lazy.nvim bootstrap + options)
+
+- Holds no extras. It imports `lazyvim.plugins` (which pulls in every extra listed
+  in `lazyvim.json`) and then the local `plugins` dir. Changes here are usually
+  lazy.nvim options → §46 "Plugin management".
+
+### lazyvim.json  (the extras list — single source of truth)
 
 - Enabling/disabling a LazyVim extra changes keymaps AND plugins → update whichever
   feature section the extra serves, the Plugin Catalog (§45), and Leader-prefix map
   if it adds a group.
-- Reminder (from CLAUDE.md): keep `lazy.lua` imports and `lazyvim.json` in sync. The
-  `util.rest` (kulala) extra is imported here but not in `lazyvim.json`.
+- Edit it with `:LazyExtras` (or by hand), never by adding imports to `lazy.lua` —
+  an extra declared in `lazy.lua` loads but is invisible to the `:LazyExtras` UI,
+  which is how the two used to drift apart.
+- After removing an extra, run `:Lazy clean` so orphaned plugins and their
+  `lazy-lock.json` entries go away too.
 
 ---
 
@@ -75,7 +84,7 @@ Mark these rows as **custom** (`### Custom (this config)` or `(custom)` inline).
 Notes:
 
 - **kulala / HTTP** (§38, `<leader>R`) comes from the `util.rest` extra in
-  `lazy.lua`, not a file in `lua/plugins/`. Edit §38 + Leader-prefix
+  `lazyvim.json`, not a file in `lua/plugins/`. Edit §38 + Leader-prefix
   `<leader>R` + §47 "HTTP request with kulala".
 - **DAP / debugging** (§37, `<leader>d`) is largely LazyVim extras + spec; if you
   add debug keymaps update §37, Leader-prefix `<leader>d`, and §47 debug walkthroughs.

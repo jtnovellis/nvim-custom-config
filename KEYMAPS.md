@@ -824,10 +824,14 @@ Custom `multicursor.nvim` mappings.
 | `<C-Down>` | n/v | Add cursor on line below         |
 | `<C-Up>`   | n/v | Add cursor on line above         |
 | `<C-LeftMouse>` | n | Add/remove cursor with mouse   |
-| `<Esc>`    | n   | Clear cursors (or re-enable / normal Esc) |
+| `<Esc>`    | n   | Clear cursors; re-enable if disabled; otherwise clear search highlight |
 
 **Workflow:** `<leader>m` repeatedly to grab each next match, then edit with any normal/insert
 command — all cursors act together. `<Esc>` to collapse back to one cursor.
+
+**Note:** this `<Esc>` shadows LazyVim's global `<Esc>` in normal mode, so its no-cursors branch
+reproduces it (`:noh` + stop snippet). With no cursors active, `<Esc>` still clears search
+highlighting exactly as it does everywhere else — see §48.
 
 ## 27. Code Folding
 
@@ -915,7 +919,7 @@ diagnostics scoped to open files for speed.
 ## 31. Flutter / Dart
 
 `flutter-tools.nvim` manages the Dart LSP, hot reload, devices, and DevTools. All custom under
-`<leader>F`. Closing tags and widget guides are shown inline.
+`<leader>F`. Closing tags, widget guides, and `Color(...)` swatches are shown inline.
 
 ### Run & reload
 
@@ -971,28 +975,29 @@ diffs), plus snacks git pickers and lazygit.
 
 ## 33. Gitsigns — Hunks & Blame
 
-Inline current-line blame is enabled. Custom on-attach maps plus LazyVim defaults.
+Inline current-line blame is enabled. This config sets gitsigns *options* only (signs, staged
+signs, blame delay) and leaves the keymaps to LazyVim, so the full default set is live.
 
-### Custom (this config)
-
-| Key       | Action                              |
-| --------- | ----------------------------------- |
-| `]h` / `[h` | Next / previous hunk              |
-| `<leader>ghp` | Preview hunk                     |
-| `<leader>ghb` | Blame line                       |
-| `<leader>ghs` | Stage hunk                       |
-| `<leader>ghr` | Reset hunk                       |
-| `<leader>ghd` | Diff this file                   |
-
-### LazyVim gitsigns defaults (also available)
+### Hunk navigation
 
 | Key       | Action                              |
 | --------- | ----------------------------------- |
+| `]h` / `[h` | Next / previous hunk (falls back to `]c` / `[c` inside a diff window) |
 | `]H` / `[H` | Last / first hunk                 |
+
+### Stage, reset, inspect
+
+| Key       | Action                              |
+| --------- | ----------------------------------- |
+| `<leader>ghs` | Stage hunk — n/v (visual stages just the selected lines) |
+| `<leader>ghr` | Reset hunk — n/v (visual resets just the selected lines) |
 | `<leader>ghS` | Stage entire buffer              |
 | `<leader>ghu` | Undo stage hunk                  |
 | `<leader>ghR` | Reset entire buffer              |
+| `<leader>ghp` | Preview hunk inline              |
+| `<leader>ghb` | Blame line (full)                |
 | `<leader>ghB` | Blame entire buffer              |
+| `<leader>ghd` | Diff this file                   |
 | `<leader>ghD` | Diff against `~`                 |
 | `ih`      | Hunk text object (operator/visual: `dih`, `vih`) |
 | `<leader>uG` | Toggle git signs                  |
@@ -1343,7 +1348,7 @@ Non-keymap behaviors baked into this config.
 
 | Behavior | Detail |
 | -------- | ------ |
-| Trim trailing whitespace | Stripped from all lines on every `:w` |
+| Trim trailing whitespace | Stripped on every `:w`, except in markdown (two trailing spaces are a hard line break) and in non-file buffers (oil, terminal, quickfix). Uses `keeppatterns` so the search register is untouched |
 | Auto-reload files | Files changed outside nvim reload on focus/buffer-enter |
 | Yank highlight | Yanked text flashes (IncSearch hl) for 200ms |
 | Oil git status refresh | Oil signs recompute on buffer re-entry, `FocusGained`, and Neogit/Gitsigns events (see §17) |
@@ -1356,11 +1361,14 @@ Non-keymap behaviors baked into this config.
 | `conceallevel` | `2` — hide markup (markdown/links) |
 | `cursorline` | on — highlight current line |
 | `termguicolors` | on — 24-bit color |
-| `pumblend` / `winblend` | `0` — opaque popups/floats (no transparency) |
+| `pumblend` / `winblend` | `0` — no Neovim-side blending, so floats take the terminal background cleanly (catppuccin `transparent_background` is on) |
 
-**Inert dependency:** `dressing.nvim` is pulled in as a flutter-tools dependency but is
-superseded by `snacks.input`/`snacks.picker` for `vim.ui` prompts; it has no keymaps and can be
-dropped from the flutter spec's `dependencies` if you want to slim the install.
+### Plugin management
+
+| Item | Detail |
+| ---- | ------ |
+| Extras | Declared **only** in `lazyvim.json`, which is what `:LazyExtras` reads and writes. `lua/config/lazy.lua` imports `lazyvim.plugins` (which pulls those in) plus the local `plugins` dir — it lists no extras of its own, so the two can no longer drift |
+| Lockfile | `lazy-lock.json` pins every plugin; `:Lazy update` / `:Lazy restore` |
 
 ### Formatting / linting
 
@@ -1376,6 +1384,8 @@ dropped from the flutter spec's `dependencies` if you want to slim the install.
 | Item | Detail |
 | ---- | ------ |
 | Theme | `catppuccin` (mocha flavour) |
+| Transparency | On — `transparent_background` and transparent floats; the terminal background shows through |
+| Dart colour swatches | `Color(...)` literals render as a `■` swatch via Neovim's native `vim.lsp.document_color` (flutter-tools' own `lsp.color` is deprecated on 0.12+) |
 | Dashboard | Sober `JTNOVELLIS` ANSI-shadow wordmark (snacks dashboard) |
 | Statusline/bufferline | Themed via catppuccin's native lualine/bufferline integrations |
 | Oil git status colors | Per-status catppuccin colors, re-applied on `ColorScheme` (see §17) |
@@ -1441,6 +1451,7 @@ so you know what actually fires:
 | `R` | Replace mode (builtin) | **Treesitter Search** | Treesitter Search |
 | `n` | next search match | `nearEoL` text obj | `nearEoL` text obj |
 | `an`/`in` | — | mini.ai **next** object | mini.ai next object |
+| `<Esc>` | multicursor (falls back to LazyVim clear-hlsearch) | — | — |
 
 Notes:
 
@@ -1449,6 +1460,9 @@ Notes:
   only applies after an operator or in visual mode.
 - The various-textobjs keys `ao io aq iq a, i, ag ig` are intentionally **disabled** so mini.ai
   owns brackets/quotes/argument and the `g` buffer object.
+- `<Esc>` in normal mode belongs to multicursor, which shadows LazyVim's global `<Esc>`. Its
+  no-cursors branch re-runs LazyVim's behavior (`:noh` + stop snippet), so search highlighting
+  still clears. Insert and select mode `<Esc>` are untouched and remain LazyVim's.
 
 ## 49. Vim Power Combos
 
