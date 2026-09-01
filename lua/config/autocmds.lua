@@ -20,13 +20,30 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHo
   end,
 })
 
--- Remove trailing whitespace on save
+-- Remove trailing whitespace on save.
+--
+-- Skips anything that is not a plain file buffer (oil:// listings, terminals,
+-- dap-ui, quickfix -- rewriting those corrupts the buffer's own format) and
+-- skips markdown, where two trailing spaces are a deliberate hard line break
+-- (markdownlint's MD009 allows exactly two; see .markdownlint-cli2.yaml).
+--
+-- `keeppatterns` is required: a bare :%s stores the pattern in the search
+-- register, so every save would leave `n` jumping between trailing blanks and
+-- hlsearch lit up.
+local trim_skip_ft = { markdown = true, ["markdown.mdx"] = true }
+
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("trim_whitespace", { clear = true }),
   pattern = "*",
-  callback = function()
-    local save_cursor = vim.fn.getpos(".")
-    vim.cmd([[%s/\s\+$//e]])
-    vim.fn.setpos(".", save_cursor)
+  callback = function(args)
+    if vim.bo[args.buf].buftype ~= "" or not vim.bo[args.buf].modifiable then
+      return
+    end
+    if trim_skip_ft[vim.bo[args.buf].filetype] then
+      return
+    end
+    local view = vim.fn.winsaveview()
+    vim.cmd([[keeppatterns %s/\s\+$//e]])
+    vim.fn.winrestview(view)
   end,
 })
