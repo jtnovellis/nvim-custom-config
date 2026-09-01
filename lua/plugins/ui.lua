@@ -21,7 +21,7 @@ return {
     end,
   },
 
-  -- Sober dashboard — quiet NEOVIM wordmark instead of the hacker banner
+  -- Dashboard header: JTNOVELLIS wordmark instead of LazyVim's default banner
   {
     "folke/snacks.nvim",
     opts = {
@@ -44,15 +44,15 @@ return {
   -- Bufferline themed via catppuccin's own bufferline integration
   {
     "akinsho/bufferline.nvim",
-    opts = {
-      options = {
+    -- Set highlights through `opts`, not `config`. LazyVim's own `config` also
+    -- installs a BufAdd/BufDelete autocmd that repairs the bufferline after a
+    -- session restore (persistence.nvim); overriding `config` threw that away.
+    opts = function(_, opts)
+      opts.options = vim.tbl_deep_extend("force", opts.options or {}, {
         separator_style = "thin",
         indicator = { style = "underline" },
-      },
-    },
-    config = function(_, opts)
+      })
       opts.highlights = require("catppuccin.special.bufferline").get_theme()
-      require("bufferline").setup(opts)
     end,
   },
 

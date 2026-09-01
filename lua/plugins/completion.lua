@@ -33,7 +33,10 @@ return {
         },
       },
       sources = {
-        default = { "lsp", "path", "snippets", "buffer" },
+        -- No `default` list here: lazy.nvim *concatenates* list-valued opts, so
+        -- restating LazyVim's default produced
+        -- { lsp, path, snippets, buffer, lsp, path, snippets, buffer } and every
+        -- source got registered twice. Tune the providers instead.
         providers = {
           lsp = {
             name = "LSP",

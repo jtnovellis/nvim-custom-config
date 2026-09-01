@@ -42,19 +42,11 @@ return {
         delay = 500,
         virt_text_pos = "eol",
       },
-      on_attach = function(buffer)
-        local gs = package.loaded.gitsigns
-        local map = function(mode, l, r, desc)
-          vim.keymap.set(mode, l, r, { buffer = buffer, desc = desc })
-        end
-        map("n", "]h", gs.next_hunk, "Next Hunk")
-        map("n", "[h", gs.prev_hunk, "Prev Hunk")
-        map("n", "<leader>ghp", gs.preview_hunk, "Preview Hunk")
-        map("n", "<leader>ghb", gs.blame_line, "Blame Line")
-        map("n", "<leader>ghs", gs.stage_hunk, "Stage Hunk")
-        map("n", "<leader>ghr", gs.reset_hunk, "Reset Hunk")
-        map("n", "<leader>ghd", gs.diffthis, "Diff This")
-      end,
+      -- No `on_attach` here on purpose. LazyVim already installs a complete
+      -- gitsigns keymap set (]h/[h with diff-mode awareness, ]H/[H first/last
+      -- hunk, visual-mode stage/reset, <leader>gh{S,u,R,B,D}, and the `ih` hunk
+      -- text object). Defining one here *replaces* LazyVim's instead of adding
+      -- to it, which silently dropped all of those.
     },
   },
 }

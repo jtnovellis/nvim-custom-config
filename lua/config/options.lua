@@ -10,7 +10,10 @@ vim.g.lazyvim_eslint_auto_format = true
 vim.g.lazyvim_python_lsp = "basedpyright"
 vim.g.lazyvim_python_ruff = "ruff"
 
--- CRT terminal: opaque windows, no transparency
+-- Terminal background shows through (catppuccin `transparent_background` is on
+-- in plugins/colorscheme.lua). These stay at 0 so Neovim does no blending of
+-- its own on top of that -- popups get the terminal background cleanly rather
+-- than a washed-out double blend.
 vim.opt.pumblend = 0
 vim.opt.winblend = 0
 vim.opt.cursorline = true

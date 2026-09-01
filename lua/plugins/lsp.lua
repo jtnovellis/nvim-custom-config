@@ -83,7 +83,10 @@ return {
     },
   },
 
-  -- Ensure Mason installs all dev tools
+  -- Ensure Mason installs all dev tools.
+  -- Appended to (not merged over) LazyVim's own list; `prettier` and `js-debug-adapter`
+  -- overlap with the prettier/typescript extras on purpose so they stay installed if
+  -- either extra is disabled.
   {
     "mason-org/mason.nvim",
     opts = {
