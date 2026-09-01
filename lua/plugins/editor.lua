@@ -103,12 +103,20 @@ return {
       { "<C-Up>",    mode = { "n", "v" }, function() require("multicursor-nvim").lineAddCursor(-1) end, desc = "Add Cursor Above" },
       { "<leader>M", mode = { "n", "v" }, function() require("multicursor-nvim").matchAllAddCursors() end, desc = "Add Cursors to All Matches" },
       { "<C-LeftMouse>", mode = "n",      function() require("multicursor-nvim").handleMouse() end,    desc = "Mouse Add Cursor" },
-      { "<esc>",     mode = "n", function()
+      -- This shadows LazyVim's global <esc> in normal mode, so the fallback
+      -- branch has to reproduce it (clear hlsearch + stop any snippet) --
+      -- otherwise <esc> silently stops clearing search highlighting.
+      { "<esc>", mode = "n", function()
           local mc = require("multicursor-nvim")
-          if not mc.cursorsEnabled() then mc.enableCursors()
-          elseif mc.hasCursors() then mc.clearCursors()
-          else return "<esc>" end
-        end, expr = true, desc = "Clear Cursors / Esc" },
+          if not mc.cursorsEnabled() then
+            mc.enableCursors()
+          elseif mc.hasCursors() then
+            mc.clearCursors()
+          else
+            vim.cmd("noh")
+            LazyVim.cmp.actions.snippet_stop()
+          end
+        end, desc = "Clear Cursors / Escape and Clear hlsearch" },
     },
     config = function()
       require("multicursor-nvim").setup()
