@@ -3,10 +3,9 @@ return {
   {
     "akinsho/flutter-tools.nvim",
     ft = "dart",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "stevearc/dressing.nvim",
-    },
+    -- No dressing.nvim: it is archived, and LazyVim already routes
+    -- vim.ui.select / vim.ui.input through snacks.nvim.
+    dependencies = { "nvim-lua/plenary.nvim" },
     opts = {
       ui = {
         border = "rounded",
@@ -27,12 +26,9 @@ return {
         prefix = "// ",
       },
       lsp = {
-        color = {
-          enabled = true,
-          background = true,
-          virtual_text = true,
-          virtual_text_str = "■",
-        },
+        -- `lsp.color` is deprecated by flutter-tools on Neovim 0.12+ and warns
+        -- on every dart session. Document colours are enabled natively in the
+        -- `config` below via vim.lsp.document_color instead.
         settings = {
           showTodos = true,
           completeFunctionCalls = true,
@@ -56,6 +52,20 @@ return {
         auto_open_browser = true,
       },
     },
+    config = function(_, opts)
+      require("flutter-tools").setup(opts)
+      -- Native replacement for the removed `lsp.color` block: render resolved
+      -- Color(...) literals as a "■" swatch. A string `style` is used verbatim
+      -- as the virtual text.
+      vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("flutter_document_color", { clear = true }),
+        callback = function(args)
+          if vim.bo[args.buf].filetype == "dart" then
+            vim.lsp.document_color.enable(true, { bufnr = args.buf }, { style = "■" })
+          end
+        end,
+      })
+    end,
     keys = {
       { "<leader>Fl", "<cmd>FlutterLogClear<cr>", desc = "Flutter Log Clear" },
       { "<leader>Fc", "<cmd>FlutterCopyProfilerUrl<cr>", desc = "Flutter Copy Profiler URL" },
