@@ -51,6 +51,11 @@ return {
       opts.options = vim.tbl_deep_extend("force", opts.options or {}, {
         separator_style = "thin",
         indicator = { style = "underline" },
+        -- The single-buffer sweep in config/autocmds.lua keeps the list at one,
+        -- so the tab bar would be a permanent one-entry strip. Hide it at that
+        -- count and let it come back on its own whenever a second buffer
+        -- survives the sweep (an unsaved file, a split, another tabpage).
+        always_show_bufferline = false,
       })
       opts.highlights = require("catppuccin.special.bufferline").get_theme()
     end,

@@ -115,9 +115,8 @@ The bindings you'll reach for every day.
 | --------------- | -------------------------------------------- |
 | `<leader><space>` | Find files (root dir)                      |
 | `<leader>/`     | Grep across project                          |
-| `<leader>,`     | Switch buffer                                |
 | `<leader>e`     | File explorer (snacks) · `-` opens Oil       |
-| `<S-h>` / `<S-l>` | Previous / next buffer                     |
+| `<C-o>` / `<C-i>` | Jump back / forward (jumplist)             |
 | `<leader>bd`    | Delete buffer                                |
 | `<C-h/j/k/l>`   | Move between windows                         |
 | `s`             | Flash jump (2-char)                          |
@@ -378,6 +377,17 @@ Keymaps LazyVim provides out of the box (no custom config needed).
 
 ## 11. Buffers
 
+This config runs a **single-buffer workflow**: an autocmd sweeps the buffer list back down to
+the one file being edited (see §46). Most keys below therefore have nothing to act on in normal
+use — navigation runs through `-` (Oil), `<leader><space>` / `<leader>ff`, and the jumplist
+(`<C-o>` / `<C-i>`) instead of buffer cycling. They still apply in the cases the sweep spares:
+unsaved buffers, splits and diffs, and other tabpages.
+
+`<leader>uB` turns the sweep off when a refactor genuinely wants several files open at once;
+turning it back on collapses the list straight away instead of waiting for the next buffer
+switch. `:SingleBufferSweep` collapses on demand whether or not the sweep is on — the way to
+tidy up after a session restore, which reopens every buffer the session held.
+
 | Key       | Action                              |
 | --------- | ----------------------------------- |
 | `<S-h>` / `[b` | Previous buffer                 |
@@ -392,8 +402,9 @@ Keymaps LazyVim provides out of the box (no custom config needed).
 | `<leader>bP` | Delete non-pinned buffers         |
 | `<leader>,` | Buffer picker                      |
 
-**Tip:** the bufferline shows pinned buffers and modified (`●`) markers; `incline.nvim` shows
-the filename floating in each window's top-right corner.
+**Tip:** the bufferline shows pinned buffers and modified (`●`) markers, and is hidden entirely
+while the sweep keeps you at one buffer; `incline.nvim` shows the filename floating in each
+window's top-right corner.
 
 ## 12. Tabs
 
@@ -431,6 +442,7 @@ All under `<leader>u`. Most show their on/off state via which-key.
 | `<leader>uA` | Tabline                           |
 | `<leader>ui` / `<leader>uI` | Inspect pos / inspect tree (debug) |
 | `<leader>up` | Precognition motion hints (custom) |
+| `<leader>uB` | Single-buffer sweep (custom) — off keeps several buffers open |
 | `<leader>um` | Render-markdown (in markdown files) |
 
 ---
@@ -1268,7 +1280,7 @@ many of these; deps like `plenary`, `nui`, `nvim-nio`, `promise-async`, `friendl
 | ------ | ------- |
 | `catppuccin` | Active theme (mocha flavour) |
 | `lualine.nvim` | Statusline (catppuccin theme) |
-| `bufferline.nvim` | Buffer tabs at top |
+| `bufferline.nvim` | Buffer tabs at top; auto-hidden at one buffer (see §11) |
 | `incline.nvim` | Floating filename per window |
 | `nvim-colorizer.lua` | Inline color swatches (catgoose fork; CSS/Tailwind) |
 | `colorful-winsep.nvim` | Window separator highlight |
@@ -1351,6 +1363,7 @@ Non-keymap behaviors baked into this config.
 | Trim trailing whitespace | Stripped on every `:w`, except in markdown (two trailing spaces are a hard line break) and in non-file buffers (oil, terminal, quickfix). Uses `keeppatterns` so the search register is untouched |
 | Auto-reload files | Files changed outside nvim reload on focus/buffer-enter |
 | Yank highlight | Yanked text flashes (IncSearch hl) for 200ms |
+| Single-buffer sweep | On entering a file, every **other** file buffer is `:bdelete`d, so the list stays at one (see §11). Spared: unsaved buffers, anything visible in a window (splits, diffs, other tabpages), and non-file buffers (oil `acwrite` listings, terminals, quickfix). Undo survives — `undofile` is on, so reopening a file restores its history. Gated on `vim.g.single_buffer_enabled`: `<leader>uB` toggles it, `:SingleBufferSweep` collapses on demand regardless |
 | Oil git status refresh | Oil signs recompute on buffer re-entry, `FocusGained`, and Neogit/Gitsigns events (see §17) |
 
 ### Editor options
@@ -1388,6 +1401,7 @@ Non-keymap behaviors baked into this config.
 | Dart colour swatches | `Color(...)` literals render as a `■` swatch via Neovim's native `vim.lsp.document_color` (flutter-tools' own `lsp.color` is deprecated on 0.12+) |
 | Dashboard | Sober `JTNOVELLIS` ANSI-shadow wordmark (snacks dashboard) |
 | Statusline/bufferline | Themed via catppuccin's native lualine/bufferline integrations |
+| Bufferline auto-hide | `always_show_bufferline = false` — with the single-buffer sweep the tab bar would be a permanent one-entry strip, so it hides at one buffer and reappears whenever a second survives the sweep |
 | Oil git status colors | Per-status catppuccin colors, re-applied on `ColorScheme` (see §17) |
 | Oil gutter slot routing | `snacks.statuscolumn` keeps only the first sign per type and reserves its right slot for fold/git signs. Oil emits two same-type signs, so the working-tree one was dropped and the gutter looked empty. `statuscolumn.git.patterns` gains `OilGitStatusWorkingTree` so it is typed as a git sign and lands on the right |
 
