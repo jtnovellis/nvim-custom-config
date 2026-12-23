@@ -7,7 +7,7 @@
 --   cursor color per mode ......... config/mode_colors.lua
 -- <leader>uM toggles all motion effects at once ("Motion FX").
 
-local BASE = "#1e1e2e" -- catppuccin mocha base, used where plugins need a real bg to blend against
+local BASE = "#000000" -- terminal background, used where plugins need a real bg to blend against
 
 --- tiny-glimmer's API only *animates*; it doesn't perform the action. Start the
 --- animation (it watches for the change / cursor move), then feed the real keys,
@@ -45,7 +45,7 @@ return {
   {
     "sphamba/smear-cursor.nvim",
     opts = {
-      cursor_color = "#b4befe", -- overridden per mode by config/mode_colors.lua
+      cursor_color = "#EDEDED", -- overridden per mode by config/mode_colors.lua
       transparent_bg_fallback_color = BASE,
       stiffness = 0.8,
       trailing_stiffness = 0.6,

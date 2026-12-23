@@ -1,4 +1,5 @@
--- Mode-colored cursor, cursorline and smear trail (Catppuccin Mocha).
+-- Mode-colored cursor, cursorline and smear trail. Colors come from the catppuccin palette,
+-- which plugins/colorscheme.lua overrides with Geist.
 -- Small replacement for modes.nvim (archived), built to cooperate with smear-cursor.nvim.
 local M = {}
 
@@ -8,7 +9,7 @@ M.accents = {
   insert = "green",
   visual = "mauve",
   replace = "red",
-  command = "peach",
+  command = "yellow",
 }
 
 local cursor_groups = {
