@@ -12,3 +12,6 @@ pcall(vim.api.nvim_del_augroup_by_name, "lazyvim_highlight_yank")
 
 -- Mode-colored cursor, cursorline and smear trail
 require("config.mode_colors").setup()
+
+-- Daily update of plugins, Mason tools and treesitter parsers
+require("config.autoupdate").setup()
