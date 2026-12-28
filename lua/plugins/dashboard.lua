@@ -1,4 +1,4 @@
--- JTNOVELLIS dashboard header with a Catppuccin Mocha gradient (one color per line).
+-- JTNOVELLIS dashboard header.
 local header = {
   [[     ██╗████████╗███╗   ██╗ ██████╗ ██╗   ██╗███████╗██╗     ██╗     ██╗███████╗]],
   [[     ██║╚══██╔══╝████╗  ██║██╔═══██╗██║   ██║██╔════╝██║     ██║     ██║██╔════╝]],
@@ -8,17 +8,8 @@ local header = {
   [[ ╚════╝    ╚═╝   ╚═╝  ╚═══╝ ╚═════╝   ╚═══╝  ╚══════╝╚══════╝╚══════╝╚═╝╚══════╝]],
 }
 
-local gradient = { "mauve", "pink", "flamingo", "peach", "yellow", "green" }
-
 local function set_header_hl()
-  local ok, palettes = pcall(require, "catppuccin.palettes")
-  if not ok then
-    return
-  end
-  local p = palettes.get_palette("mocha")
-  for i, name in ipairs(gradient) do
-    vim.api.nvim_set_hl(0, "JTDashboardHeader" .. i, { fg = p[name], bold = true })
-  end
+  vim.api.nvim_set_hl(0, "JTDashboardHeader", { fg = "#FFFFFF", bold = true })
 end
 
 return {
@@ -34,7 +25,7 @@ return {
       local sections = {}
       for i, line in ipairs(header) do
         sections[#sections + 1] = {
-          text = { { line, hl = "JTDashboardHeader" .. i } },
+          text = { { line, hl = "JTDashboardHeader" } },
           align = "center",
           padding = i == #header and 2 or 0,
         }
